@@ -86,8 +86,8 @@ def unpack_srpm(data, dest):
     raise ValueError("Incomplete SRPM archive")
 
 
-def prepare(data, package, tree):
-    srpm = tree / "srpm"
+def prepare(data, package, tree, *, patch_count=None, scratch=None):
+    srpm = (tree if scratch is None else scratch) / "srpm"
     srpm.mkdir(parents=True)
     unpack_srpm(data, srpm)
     prefix = package + "-" + PACKAGES[package][0].split("-")[0]
@@ -125,6 +125,10 @@ def prepare(data, package, tree):
     expected = [str(i) for i in range(28)] if package == "gstreamer" else []
     if order != expected or set(order) != set(patches):
         raise ValueError("Unexpected patch list")
+    if patch_count is not None:
+        if not 0 <= patch_count <= len(order):
+            raise ValueError("Patch count outside the release")
+        order = order[:patch_count]
     for number in order:
         path = srpm / patches[number]
         opener = gzip.open if path.suffix == ".gz" else open
