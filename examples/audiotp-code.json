@@ -1,0 +1,40 @@
+{
+  "loggers": {
+    "gst_debug_log": 6,
+    "g_return_if_fail_warning": 2
+  },
+  "callbacks": {
+    "gst_pad_set_chain_function_full": 1,
+    "gst_pad_set_event_function_full": 1
+  },
+  "wrappers": [
+    "_gst_debug_register_funcptr"
+  ],
+  "cases": {
+    "plain": "플러시 없이 1배속 복귀",
+    "flush": "위치 이동 후 플러시와 복귀",
+    "muted": "입력 무음 유지",
+    "eos": "역재생 중 스트림 종료",
+    "discont": "불연속 버퍼 수신"
+  },
+  "roles": {
+    "gst_audiotp_init": "입력 패드에 버퍼 및 이벤트 처리기를 등록",
+    "gst_audiotp_chain": "역방향 입력을 큐에 넣고 불연속 시 이전 구간을 처리",
+    "gst_audiotp_sink_event": "SEGMENT·EOS·FLUSH에 따라 대기 버퍼의 처리 방법을 선택",
+    "gst_audiotp_push_silent_frame": "메타데이터의 길이로 무음 버퍼를 만들어 전달",
+    "gst_buffer_set_size": "버퍼에 이미 할당된 메모리의 유효 길이 변경",
+    "gst_buffer_resize_range": "요청 범위가 메모리 한도에 들어가는지 검사",
+    "gst_buffer_new": "빈 버퍼 생성",
+    "gst_buffer_new_allocate": "지정 크기의 메모리를 갖는 버퍼 생성",
+    "gst_buffer_copy_into": "복사 플래그에 따라 버퍼 내용 또는 메타데이터 복사",
+    "gst_pad_chain_data_unchecked": "등록된 체인 처리기로 입력 전달",
+    "gst_pad_send_event_unchecked": "해당 패드의 이벤트 처리기 호출",
+    "gst_pad_push_event_unchecked": "연결된 패드로 이벤트 전송",
+    "gst_pad_push": "하류 패드에 버퍼 전달"
+  },
+  "state_access": {
+    "g_queue_push_tail": "추가",
+    "g_queue_pop_head": "앞에서 제거",
+    "g_queue_pop_tail": "뒤에서 제거"
+  }
+}

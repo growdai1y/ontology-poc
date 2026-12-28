@@ -56,6 +56,10 @@ REVIEWS = [
 ]
 
 GROUPS = {
+    "test_codegraph": "빌드 AST·변경 구간·콜백과 실행 연결",
+    "test_emit_selected_ast": "선택 컴파일 조건과 오브젝트 확인",
+    "test_trace_probe": "플러그인 진입·호출 지점 계측",
+    "test_code_index": "타 패키지 AST·실행 범위와 연결 보류",
     "test_extract": "코드·사양·로그 구분과 공유 초안",
     "test_operate": "실시간 수집, 원천 격리와 중단·복구",
     "test_pilot_flow": "패키지 교체와 조건 불일치",

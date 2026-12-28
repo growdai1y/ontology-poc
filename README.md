@@ -1,5 +1,33 @@
 # 1,000만 줄 TV 소프트웨어에서 개발 경험을 조직 지식으로 바꾸는 방법
 
+## 로그에서 변경할 함수와 회귀 시험을 찾는 방법
+
+**역재생 뒤 체인 호출은 성공했는데 왜 이전 PTS의 버퍼가 비어 있을까?** 먼저 `gst-plugins-tizen/audiotp/src/gstaudiotp.c` 445행을 확인한다. 새로 만든 빈 메타버퍼에 입력 시각과 플래그만 복사하고 길이 1,920을 요청한다. `gstbuffer.c` 1707행이 기록한 한도는 0이다. 플러그인 446행에서 길이 0을 기록했고 코어 4498행에서는 `returned ok`가 나왔다. 이 값만으로 버퍼 상태를 판단하면 실패를 놓친다.
+
+[실행 로그와 코드 원문 대조](docs/16-code-trace.md) · [다른 패키지에서 재현](docs/code-index.md) · [선택한 AST 분석기](tvkb/codegraph.py)
+
+| 개발자 질문 | 재현한 근거 |
+|---|---|
+| 코어와 확장 중 어디를 조사할까? | `baseline-plain` 22~29번에서 패드 호출, 플러그인 입력, 코어의 크기 검사, 큐 저장과 성공 반환을 따라간다. 27번은 검사식으로 찾은 위치 후보다. |
+| 출력 함수를 바꾸면 어떤 시험을 돌릴까? | `gst_audiotp_push_silent_frame`을 호출한 SEGMENT 257행, EOS 278행, DISCONT 408행을 각각 3회 계측했다. 플러시와 무음 입력도 보호 시험으로 유지한다. |
+| 빈 버퍼가 없어지면 해결됐나? | 두 함수를 함께 바꾼 사본에서 세 경로 모두 이전 시각의 1,920바이트 무음이 3개씩 나왔다. 이전 구간을 폐기할지 유지할지 사양 확인이 필요하다. |
+
+Linux에서 [공개 입력](docs/tizen-sources.md)을 준비한 뒤 아래 명령을 실행한다. 첫 줄은 아직 입력이 없을 때만 필요하다. 새 출력 디렉터리를 지정한다. 빌드 도구와 고정 버전 의존성에 대한 설명은 [재현 안내](docs/16-code-trace.md#다시-실행하기)에 있다.
+
+```bash
+python3 tools/fetch_tizen.py ../tizen-input
+bash showcase/code_run.sh ../tizen-input ../code-lab
+python3 tools/code_lookup.py ../code-lab/evidence flow baseline-plain --seq 28
+python3 tools/code_lookup.py ../code-lab/evidence impact gst_audiotp_push_silent_frame
+python3 -m tvkb --home ../code-lab/private query gst_audiotp_push_silent_frame --kind change
+```
+
+`../code-lab/evidence/report.html`을 브라우저에서 열면 같은 결과에서 실행, 코드, 변경 영향을 오갈 수 있다. **범위는 공개 Tizen 10.1의 GStreamer 코어와 gst-plugins-tizen의 audiotp를 Linux에서 빌드한 시험이다.** 원본 C 파일 3개와 플러그인 실험 사본의 AST를 읽었다. 기존 파일명 탐색기와 새 빌드 분석기는 별도 단계다. 모든 TV 패키지의 계측, 실제 제품 탑재, 실기기 증상은 미확인이다.
+
+![역재생 실행 28번 로그와 gstaudiotp.c 446행, 이전·다음 이벤트](docs/trace-source.png)
+
+## 객체 재사용에 관한 별도 조사 질문
+
 > 채널을 바꾼 뒤에도 `audiotp` 객체 주소가 같다. 이전 세션의 역재생 큐가 넘어온 걸까?
 
 **첫 결정은 같은 객체가 재사용됐는지, 새 세션의 첫 세그먼트 직전에 큐에 무엇이 남았는지 함께 기록하는 것이다.** 공개 Tizen 10.1의 TV 조건부 GStreamer 팩터리에는 요소를 재사용하는 경로가 있다. 플러그인은 READY → NULL 분기에서 역방향 큐를 직접 비우지 않는다. 다만 새 객체가 같은 주소에 할당될 수 있고 EOS나 FLUSH_STOP이 이미 큐를 처리했을 수 있다. 대상 이미지에 해당 요소와 호출 경로가 있는지 먼저 확인한다.
@@ -29,7 +57,7 @@ Python 3.11 이상으로 아래 명령을 실행하면 공개 입력 없이도 �
 
 ```sh
 python3 tools/check_rollout.py --out ../rollout-check
-# 공개 입력과 Playwright·Chromium까지 준비한 환경에서 전체 검사
+# 공개 입력과 Playwright·Chromium으로 검사. 새 빌드 검사의 환경 변수는 docs/16-code-trace.md 참고
 python3 tools/check_rollout.py --public-root ../tizen-input --ui --out ../rollout-full
 ```
 
