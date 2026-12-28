@@ -1,0 +1,6 @@
+resource	status	response_bytes
+R1	200	208
+R2	200	107
+R3	200	119756
+R4	200	107
+R5	200	6

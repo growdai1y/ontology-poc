@@ -1,0 +1,29 @@
+{
+  "status": "candidate",
+  "alert": "E22816",
+  "site": "S2bbd6ef5cbfacd8fdee7",
+  "paths": [
+    {
+      "caller": "S7881176dc1db30c7c828",
+      "line": 778,
+      "thread": "T1",
+      "object": "O24",
+      "address": "P141",
+      "resource": "R5",
+      "response": {
+        "resource": "R5",
+        "status": "200",
+        "response_bytes": "6"
+      },
+      "events": [
+        "E22486",
+        "E22489",
+        "E22497",
+        "E22816"
+      ]
+    }
+  ],
+  "source": "df00882c045aac07df89b10478bd9a163d63bd271d6b0001a3287892bc39c419",
+  "transport": "fdc1af3e2e24f173b37027d986b30b6ddcd381bc20015eabab13ea1db149d5ff",
+  "ranking": "c229ccb95ad0d77d4f56b0939dda95076d27fef60343c65b88557eeec6e11aad"
+}

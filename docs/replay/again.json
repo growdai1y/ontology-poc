@@ -1,0 +1,32 @@
+{
+  "status": "error",
+  "frames": 0,
+  "element": "hlsdemux2-0",
+  "error": "Could not determine type of stream",
+  "runtime": "GStreamer 1.26.2",
+  "loaded": {
+    "libgstadaptivedemux2.so": "78d0f81ed0a0a256a20b4a2e5f0770b9a25f1c0c22683af69166c3d96c22dae2",
+    "libgsttypefindfunctions.so": "8495928c0d7aeaae6ecf59f6a598fc16d4485fdd5daeddb82c493d3c4794efe0"
+  },
+  "requests": [
+    {
+      "path": "/index.m3u8",
+      "size": 208,
+      "status": 200,
+      "sha256": "0f71f8be5f625ec09d545c225e22fd27361d4f44975327624b857b1d37c10267"
+    },
+    {
+      "path": "/r1.m3u8",
+      "size": 107,
+      "status": 200,
+      "sha256": "a910368d3e6f8e87f801a7e89280704300759b044de2051c09493e14e613d0de"
+    },
+    {
+      "path": "/a.bin",
+      "size": 6,
+      "status": 200,
+      "sha256": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+    }
+  ],
+  "raw_sha256": "d81863b1a8761284f7da7928deaed4f8a02cfed4d322d1572673c2a3d2606b49"
+}

@@ -1,0 +1,240 @@
+[
+  {
+    "variant": "initial",
+    "hex": "574542565454",
+    "caps": "NULL",
+    "probability": 0,
+    "capture": {
+      "status": "error",
+      "frames": 0,
+      "element": "hlsdemux2-0",
+      "error": "Could not determine type of stream",
+      "runtime": "GStreamer 1.26.2",
+      "loaded": {
+        "libgstadaptivedemux2.so": "78d0f81ed0a0a256a20b4a2e5f0770b9a25f1c0c22683af69166c3d96c22dae2",
+        "libgsttypefindfunctions.so": "8495928c0d7aeaae6ecf59f6a598fc16d4485fdd5daeddb82c493d3c4794efe0"
+      },
+      "requests": [
+        {
+          "path": "/index.m3u8",
+          "size": 208,
+          "status": 200,
+          "sha256": "0f71f8be5f625ec09d545c225e22fd27361d4f44975327624b857b1d37c10267"
+        },
+        {
+          "path": "/r1.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "a910368d3e6f8e87f801a7e89280704300759b044de2051c09493e14e613d0de"
+        },
+        {
+          "path": "/a.bin",
+          "size": 119756,
+          "status": 200,
+          "sha256": "9e9e78e15ed5bf6a9823ab244932e1ad2060a1c728d5292b3962d19cf945a736"
+        },
+        {
+          "path": "/r2.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "3db6c23bbde7064d3302d1369c90b3d0b95826757a9ef4e499997649c82584b8"
+        },
+        {
+          "path": "/b.bin",
+          "size": 6,
+          "status": 200,
+          "sha256": "06527510e01d4a6dbdd1fbd67cc7fc9bdb0227757930b65216653df4b17f915f"
+        }
+      ],
+      "raw_sha256": "5bcb8c7c2742f33b142f825a9dfef2c66a730584e2c712522dad044e21b4e6dc"
+    }
+  },
+  {
+    "variant": "newline",
+    "hex": "5745425654540a",
+    "caps": "application/x-subtitle-vtt, parsed=(boolean)false",
+    "probability": 100,
+    "capture": {
+      "status": "eos",
+      "frames": 48,
+      "element": "-",
+      "error": "-",
+      "runtime": "GStreamer 1.26.2",
+      "loaded": {
+        "libgstadaptivedemux2.so": "78d0f81ed0a0a256a20b4a2e5f0770b9a25f1c0c22683af69166c3d96c22dae2",
+        "libgsttypefindfunctions.so": "8495928c0d7aeaae6ecf59f6a598fc16d4485fdd5daeddb82c493d3c4794efe0"
+      },
+      "requests": [
+        {
+          "path": "/index.m3u8",
+          "size": 208,
+          "status": 200,
+          "sha256": "0f71f8be5f625ec09d545c225e22fd27361d4f44975327624b857b1d37c10267"
+        },
+        {
+          "path": "/r1.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "a910368d3e6f8e87f801a7e89280704300759b044de2051c09493e14e613d0de"
+        },
+        {
+          "path": "/a.bin",
+          "size": 119756,
+          "status": 200,
+          "sha256": "9e9e78e15ed5bf6a9823ab244932e1ad2060a1c728d5292b3962d19cf945a736"
+        },
+        {
+          "path": "/r2.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "3db6c23bbde7064d3302d1369c90b3d0b95826757a9ef4e499997649c82584b8"
+        },
+        {
+          "path": "/b.bin",
+          "size": 7,
+          "status": 200,
+          "sha256": "73420fdc06730575e08b8a09b5b3824e0f2a9d2dd742640613490ef3abac2bd0"
+        }
+      ],
+      "raw_sha256": "7a8e1e9af3c77b93c5abc2d799be4c5070634f88d38bcce45f4c39a50d579256"
+    }
+  },
+  {
+    "variant": "letter",
+    "hex": "57454256545458",
+    "caps": "NULL",
+    "probability": 0,
+    "capture": {
+      "status": "error",
+      "frames": 0,
+      "element": "hlsdemux2-0",
+      "error": "Could not determine type of stream",
+      "runtime": "GStreamer 1.26.2",
+      "loaded": {
+        "libgstadaptivedemux2.so": "78d0f81ed0a0a256a20b4a2e5f0770b9a25f1c0c22683af69166c3d96c22dae2",
+        "libgsttypefindfunctions.so": "8495928c0d7aeaae6ecf59f6a598fc16d4485fdd5daeddb82c493d3c4794efe0"
+      },
+      "requests": [
+        {
+          "path": "/index.m3u8",
+          "size": 208,
+          "status": 200,
+          "sha256": "0f71f8be5f625ec09d545c225e22fd27361d4f44975327624b857b1d37c10267"
+        },
+        {
+          "path": "/r1.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "a910368d3e6f8e87f801a7e89280704300759b044de2051c09493e14e613d0de"
+        },
+        {
+          "path": "/a.bin",
+          "size": 119756,
+          "status": 200,
+          "sha256": "9e9e78e15ed5bf6a9823ab244932e1ad2060a1c728d5292b3962d19cf945a736"
+        },
+        {
+          "path": "/r2.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "3db6c23bbde7064d3302d1369c90b3d0b95826757a9ef4e499997649c82584b8"
+        },
+        {
+          "path": "/b.bin",
+          "size": 7,
+          "status": 200,
+          "sha256": "d01759dfca179a2d4ccb9d532ddb6d6105767c425c25d9c8e1cd525238498a89"
+        }
+      ],
+      "raw_sha256": "7567018e39aca4e7204d257ea5bebe5a78ca43a783193e815d424a296bbcc7bb"
+    }
+  },
+  {
+    "variant": "repeat",
+    "hex": "574542565454",
+    "caps": "NULL",
+    "probability": 0,
+    "capture": {
+      "status": "error",
+      "frames": 0,
+      "element": "hlsdemux2-0",
+      "error": "Could not determine type of stream",
+      "runtime": "GStreamer 1.26.2",
+      "loaded": {
+        "libgstadaptivedemux2.so": "78d0f81ed0a0a256a20b4a2e5f0770b9a25f1c0c22683af69166c3d96c22dae2",
+        "libgsttypefindfunctions.so": "8495928c0d7aeaae6ecf59f6a598fc16d4485fdd5daeddb82c493d3c4794efe0"
+      },
+      "requests": [
+        {
+          "path": "/index.m3u8",
+          "size": 208,
+          "status": 200,
+          "sha256": "0f71f8be5f625ec09d545c225e22fd27361d4f44975327624b857b1d37c10267"
+        },
+        {
+          "path": "/r1.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "a910368d3e6f8e87f801a7e89280704300759b044de2051c09493e14e613d0de"
+        },
+        {
+          "path": "/a.bin",
+          "size": 119756,
+          "status": 200,
+          "sha256": "9e9e78e15ed5bf6a9823ab244932e1ad2060a1c728d5292b3962d19cf945a736"
+        },
+        {
+          "path": "/r2.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "3db6c23bbde7064d3302d1369c90b3d0b95826757a9ef4e499997649c82584b8"
+        },
+        {
+          "path": "/b.bin",
+          "size": 6,
+          "status": 200,
+          "sha256": "06527510e01d4a6dbdd1fbd67cc7fc9bdb0227757930b65216653df4b17f915f"
+        }
+      ],
+      "raw_sha256": "015c433a69e7d4e0d27eeccf50ad536d66f82e6bce0a67f848340478cc6feb62"
+    }
+  },
+  {
+    "variant": "other",
+    "hex": "313233343536",
+    "caps": "NULL",
+    "probability": 0,
+    "capture": {
+      "status": "error",
+      "frames": 0,
+      "element": "hlsdemux2-0",
+      "error": "Could not determine type of stream",
+      "runtime": "GStreamer 1.26.2",
+      "loaded": {
+        "libgstadaptivedemux2.so": "78d0f81ed0a0a256a20b4a2e5f0770b9a25f1c0c22683af69166c3d96c22dae2",
+        "libgsttypefindfunctions.so": "8495928c0d7aeaae6ecf59f6a598fc16d4485fdd5daeddb82c493d3c4794efe0"
+      },
+      "requests": [
+        {
+          "path": "/index.m3u8",
+          "size": 208,
+          "status": 200,
+          "sha256": "0f71f8be5f625ec09d545c225e22fd27361d4f44975327624b857b1d37c10267"
+        },
+        {
+          "path": "/r1.m3u8",
+          "size": 107,
+          "status": 200,
+          "sha256": "a910368d3e6f8e87f801a7e89280704300759b044de2051c09493e14e613d0de"
+        },
+        {
+          "path": "/a.bin",
+          "size": 6,
+          "status": 200,
+          "sha256": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+        }
+      ],
+      "raw_sha256": "0af6acab01cbaf9dd577da95c9916c7dc89fe36cacc66b60f9aa2c353a16c567"
+    }
+  }
+]

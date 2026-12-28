@@ -1,0 +1,44 @@
+{
+  "status": "eos",
+  "frames": 48,
+  "element": "-",
+  "error": "-",
+  "runtime": "GStreamer 1.26.2",
+  "loaded": {
+    "libgstadaptivedemux2.so": "78d0f81ed0a0a256a20b4a2e5f0770b9a25f1c0c22683af69166c3d96c22dae2",
+    "libgsttypefindfunctions.so": "8495928c0d7aeaae6ecf59f6a598fc16d4485fdd5daeddb82c493d3c4794efe0"
+  },
+  "requests": [
+    {
+      "path": "/index.m3u8",
+      "size": 208,
+      "status": 200,
+      "sha256": "0f71f8be5f625ec09d545c225e22fd27361d4f44975327624b857b1d37c10267"
+    },
+    {
+      "path": "/r1.m3u8",
+      "size": 107,
+      "status": 200,
+      "sha256": "a910368d3e6f8e87f801a7e89280704300759b044de2051c09493e14e613d0de"
+    },
+    {
+      "path": "/a.bin",
+      "size": 119756,
+      "status": 200,
+      "sha256": "9e9e78e15ed5bf6a9823ab244932e1ad2060a1c728d5292b3962d19cf945a736"
+    },
+    {
+      "path": "/r2.m3u8",
+      "size": 107,
+      "status": 200,
+      "sha256": "3db6c23bbde7064d3302d1369c90b3d0b95826757a9ef4e499997649c82584b8"
+    },
+    {
+      "path": "/b.bin",
+      "size": 40,
+      "status": 200,
+      "sha256": "9b71abb4b3014d0dad5da486ee5bf6971b25097223b505d49656b1a8d343b343"
+    }
+  ],
+  "raw_sha256": "edf14f53f8aa80bd434c4e7aad3a596d05835113df98b8b4483a67a5f1e04987"
+}

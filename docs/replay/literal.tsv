@@ -1,0 +1,6 @@
+file	line	event
+gstreamer/subprojects/gst-plugins-bad/ext/hls/gsthlsdemux.c	1213	-
+gstreamer/subprojects/gst-plugins-base/gst/playback/gstdecodebin2.c	2011	-
+gstreamer/subprojects/gst-plugins-base/gst/playback/gstparsebin.c	1581	-
+gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/gsthlsdemux-stream.c	415	E22806
+gstreamer/subprojects/gstreamer/gst/gsterror.c	252	-

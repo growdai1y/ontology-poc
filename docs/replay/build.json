@@ -1,0 +1,533 @@
+{
+  "bootstrap": {
+    "inventory": 3055,
+    "units": 51,
+    "functions": 1198,
+    "resolved": 2013,
+    "unresolved": 5771,
+    "rebuilt": 51
+  },
+  "indexed": {
+    "inventory": 3055,
+    "units": 56,
+    "functions": 1447,
+    "resolved": 2336,
+    "unresolved": 6599,
+    "reused": 51,
+    "rebuilt": 5
+  },
+  "unchanged": {
+    "inventory": 3055,
+    "units": 56,
+    "functions": 1447,
+    "resolved": 2336,
+    "unresolved": 6599,
+    "reused": 56
+  },
+  "units": [
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/plugin.c",
+      "version": "b2985aa4272c1e0a1137",
+      "hash": "7e1ce0f32566ead47bc5adcecd5df8c7e8395b0e482ee588c77c56c6ac8bee88",
+      "object_hash": "f34e17218e0de067248e5e3e88305ce62c3b7507128217d64c0f4371ad327380",
+      "ast_hash": "d6a86a0e7c832294e2fc29e8d142a5d503062c5c3576f64eb7f3e99b7cc5a3cc",
+      "flags_hash": "148025c63aae6ee4c00a"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/gstisoff.c",
+      "version": "d0561b1b825c7df3e16f",
+      "hash": "a2e9e379cb5adc0f3ebe40fe5c42d8781e8299f78f05da3ef3704a60f87630c0",
+      "object_hash": "1ed47baef2f5f9e144cd3e0ff98a808720ae0571b73965f1802a82a0a8578928",
+      "ast_hash": "c56c988cf15221e56ee290d9128aeaa45ce3a5f8fc76ba52f08fa761abd99793",
+      "flags_hash": "b87f45ab9b716986904f"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/gstadaptivedemux.c",
+      "version": "4165f94197dade87c45c",
+      "hash": "a140f7270136767b8592c03793da6b821f41605c8c176e1392b16a31e1bd0bc5",
+      "object_hash": "f9ba87c9ed3e371743cd16c0a02233df31ee1e5d524907eeb36d8d1df478e960",
+      "ast_hash": "a2201fa201e98ce5c31ea0d02fc74e9b00090bbbee1efd6facfd451399587f74",
+      "flags_hash": "7a0b2504ddc97624d581"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/gstadaptivedemuxelement.c",
+      "version": "45b40c242a681cd26553",
+      "hash": "12696d253be590bf5584e49c63182c9521e6d21825a9fbb01f36d60768046424",
+      "object_hash": "9a75d4a2722c5e3f26b31e239d55eea324f9bef56fb50562a00a80df5d7164d0",
+      "ast_hash": "0a2b4b8b958c1eb9c6c9c058f03b7480ed6e72d24c997b0ba0d9248cf85565be",
+      "flags_hash": "9a65f1faa513bfe4c129"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/gstadaptivedemuxutils.c",
+      "version": "537b0a5ba5f26ac812cf",
+      "hash": "58acbc9187e1610777ccbb7289065a77b7f7a317fd6da51237580baf5cd32113",
+      "object_hash": "5eb9fc6cbafd76c9a59e850795b7001a645cfc581bc60836436011f15a6b999b",
+      "ast_hash": "2acd87e0479f0b72673e45357b048c1f6c0506ba61d634f87a895c65cafcd1e5",
+      "flags_hash": "2f41e351991356831525"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/gstadaptivedemux-period.c",
+      "version": "9d82e217357f8e1b6767",
+      "hash": "3bc7a14a84c47448d101dfe9a6be0d6fbac88221f5c6af4f10d8a7d8543bca2e",
+      "object_hash": "882e65d4ba096beb4d815736c43c1eed32d93d23f9d83a9e332ef751f4b489c7",
+      "ast_hash": "42df90a83ddc906e8602e279dbbd3cb5605ebf2ab9ad5aa78d402b1fbd3e6888",
+      "flags_hash": "3fc0628357ace805d4f6"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/gstadaptivedemux-stream.c",
+      "version": "f7a78a5db155c5cc3beb",
+      "hash": "4dde72b371561f6064489fc79c11dc50113aa475213a6694b0fa2e0b10525d6a",
+      "object_hash": "16e463651e5832f104e20806cde3dcd4f68c9f5d0096c362b6b7402183beb0ff",
+      "ast_hash": "1dacdfe8f7ccfc6746b05493f46ec963c4b493f8dad48b3fca44a68613941355",
+      "flags_hash": "1e377c6ecd2c1587d56a"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/gstadaptivedemux-track.c",
+      "version": "49d27cbe9b6c4c8ec8af",
+      "hash": "cb98645d3c45a93e491cc2d46d0825cf2e229718445ea2192681ba8499de5316",
+      "object_hash": "6c903f71b0bc7a2929aded9fa76e894a44afbaeab87190bd567d0067ffd9fa1e",
+      "ast_hash": "d19357354b784643f8b5e7401b44abe1698df4583910b92bfbc6c108cd476fda",
+      "flags_hash": "bfccc4f1dc544e53603a"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/downloadhelper.c",
+      "version": "c8525a0d6fc092808af8",
+      "hash": "14de3feaca9dfa66a984535d8563feee83503275cf0c876fe16d880c0953d1d8",
+      "object_hash": "41e237c7b9b16a8091f00c90f860e4e11335ff442abdc6a5240653d338116406",
+      "ast_hash": "2ea84175612029dbd068e8db8d09ec4d54677d4aaba876da4eaae4f7031091cf",
+      "flags_hash": "01ee15cb8188257b1faf"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/downloadrequest.c",
+      "version": "5baec852df4b9daf4969",
+      "hash": "2d7d8aba771b00cae1675aacc1ad6bed7bbbf2e956c7033b36670ee33398803b",
+      "object_hash": "a8e1e34506adb2ae177cde8fedc7bced7b36a31455f83388f9fef4f50e10c442",
+      "ast_hash": "89d8ea18d6178935a009387f9811175190ef1d8e98ba038e7f4e10ea949329e3",
+      "flags_hash": "6e882684b743aad3fc44"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/soup/gstsouploader.c",
+      "version": "86ff7554221dc86add8a",
+      "hash": "e04657652f20ae1142915ea5ecafb16a444c2af23926a40c9ca51c9e749224f1",
+      "object_hash": "91620585581ce817a52e4a3cd53a0fb43e5118603bb2fc3be15384721024a654",
+      "ast_hash": "f75878c6e64d170fc13d53b0ce2b7c6452f8eb4edcdb9e46b90dd3869c3ad588",
+      "flags_hash": "5dc1208a00ac75b0782d"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstdashdemux.c",
+      "version": "f3fda2e4796ccfc30915",
+      "hash": "75165aa32339652abedbb22400f4e264b584f27d9c5eba3591c554f014a299dd",
+      "object_hash": "8e8cadbdb5dd10633db8fe113ea8d0ca83f4bf910326fbab09f0dad5fb77c6e6",
+      "ast_hash": "ef0c8612999090d79d12c381fdbc8ecf12e132dc2751e8eacc51249baa2b90ac",
+      "flags_hash": "00acb346f0164645dce3"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdnode.c",
+      "version": "d8a9b73d7ebc2dc7fcbe",
+      "hash": "17f121eefecde8d2e332d44348c3d8bb952ee5d7c1a87d49f30b37b837befbfe",
+      "object_hash": "9cf564bea28dbc1461c18eaf8921017b853f703795d7598c5c47f033adcd523e",
+      "ast_hash": "e35db9026c57a20399c66350b596f76cfbb8c221ea298cd23d7cf473953be9fa",
+      "flags_hash": "7a090c02031075668e34"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdrootnode.c",
+      "version": "d97c4d79189a28836a02",
+      "hash": "2ca7090826850ce791f2063899f3ef6fdba6ea9a6117fa75fa6080c32ee466e3",
+      "object_hash": "58a806b26c0057b41cf7da08f524337746a29ffc296af8d5cde4139697207411",
+      "ast_hash": "fed92bad63920c4776e00a992fe234fab974362acf89f3a5529f3839a8f5e8ed",
+      "flags_hash": "3fcc6c8eeade4d7557b2"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdbaseurlnode.c",
+      "version": "bf9f9bb30f5020cda185",
+      "hash": "3692e838f2dd1696068c66f45fa4f4f35db01715bbfd3be847d06c9290608721",
+      "object_hash": "0ae0c87e3240da7837ddcce05d467ee95e748b48f93bc216a91bcffe627d2250",
+      "ast_hash": "98007ad830611f71fdd4d90ca9bd3a1a6249f07e29a34d823924cd0d7425ad5a",
+      "flags_hash": "95b8d660745d4199e7d7"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdutctimingnode.c",
+      "version": "1c22171ddfca8f1888c7",
+      "hash": "dce144660f13239aa2b86e23b789be1863c716a8b101caa6084a78369b339c5f",
+      "object_hash": "9c9d0168acd80424eefa90e558e501c8dc2d6774dfbe5d7d0b1098b1ad0d6916",
+      "ast_hash": "9a8ef03a7c5aebaf00cec69174988e806a7d271532132afaa92ab618ddb01ec2",
+      "flags_hash": "e241a1269c3bfbb85ceb"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdmetricsnode.c",
+      "version": "6ebc989dc62f7a0d6ec6",
+      "hash": "652c459f5375f74b7241ec1ac84c366f69438e1df62f17794b60c8252f9d2287",
+      "object_hash": "df9186aceaad7a5e43bbb71f505903798382bf50c2503cd38b1389c6965c4c3c",
+      "ast_hash": "368bc2f1bc21ff9ee3b0b2a3ce20f5eee258430e37f043228ad133d1562aad18",
+      "flags_hash": "698db8b94cb420b9f507"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdmetricsrangenode.c",
+      "version": "690ff21ec8e474237b48",
+      "hash": "5b0debe9c7521d6b6628e17517f5c9458530c3c6543a7ac628a6f957fb052b2f",
+      "object_hash": "0b4d735dd0cac9d93db9d0a6d0dbc5fdb6afc1cb5827cc1bf03061bfda5f6451",
+      "ast_hash": "317ebbda5bd6448481c9f23d846ae5a4335fdafa6fa07107308206e63967384b",
+      "flags_hash": "aeedb34df8f21d82bab4"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsnode.c",
+      "version": "992188060abd894faba7",
+      "hash": "a2906ba99e8dd81efbbd52457a1b4d564a60bb52c630133c716bea551f6ff748",
+      "object_hash": "2ff90aa4513968929b86937a285abfed1f7b40b7421b0544ef8fa440635390d1",
+      "ast_hash": "eebb8e0683b133d80d2b0b6b1beff9cb124c04e077ee5dde67a3991323e1ff6b",
+      "flags_hash": "837076e94f8e71ca2858"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsegmenttimelinenode.c",
+      "version": "807d4bc007ab4f5d2e6b",
+      "hash": "30eae89dfe9e55c387898707d6b0a31f8e0695268d9e836adb0cad52aeec9e8c",
+      "object_hash": "aa9e78af38acbf4f9ca2537d2a663c444e59120d5fa3ab45533554c0236999b9",
+      "ast_hash": "b755d61985f0f310535f2547e8ef794156809f0dc84faf0fd2ae5af6c94078b0",
+      "flags_hash": "32fbd51795b4414694e0"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsegmenttemplatenode.c",
+      "version": "6534f4e8a35cb14a193c",
+      "hash": "17e911060e942d0445c3d760f3fb721cdc15711fdea2413666e708a1d6858b3c",
+      "object_hash": "6fe03c0e07ff69cfd8b1aa7f114353e3a2c0365b3093b64e2de8843542086dce",
+      "ast_hash": "3e36fc1744f872fccdf0da51c2edb309382dc1e5c359de228d2d3edf6c090f16",
+      "flags_hash": "6fa5ee52ebb41e8ae6e0"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsegmenturlnode.c",
+      "version": "864908f703fa05114efe",
+      "hash": "85374f2936f9f13ba292d62d2997234f3d672cd2f948f18f7397e3563edeff32",
+      "object_hash": "8da3456131bdcfc837a7339bc045f5702d4afd41945d9f50946e33e9db87da85",
+      "ast_hash": "7d412fd79b60f359d3d3e836bfe6e04a0fa427ead364882b5d08c5b833abdc84",
+      "flags_hash": "45c6e8d9d2019aa5255e"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsegmentlistnode.c",
+      "version": "c979a057a46ed90fff6e",
+      "hash": "7bbb7a8e185f80f54e1fb3d10209b0a0ff40b33db5b66dcb1ad411ef0772f4a9",
+      "object_hash": "66d48e9150e84084e7c2f7fb7e26f6ac6e70cf1d009f10f0e81ed616f556b81b",
+      "ast_hash": "0d41b2075592b5e9038adcdefd828046869e7ede586e0804fce0ae1f1bc5b157",
+      "flags_hash": "34c201c457be6d81acef"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsegmentbasenode.c",
+      "version": "dc7c31d376467553204a",
+      "hash": "1def044511e0dc9c84d3b310adb7fbca7c42ce132d22e5ff73d4b43f4dba3513",
+      "object_hash": "cab5ea94b8e94475bd60f1bbcb5da4f3c902204ad017484eaaa83fb57af0bb03",
+      "ast_hash": "4a5fa9222d85cd45e4940269076380f5b4d29b3370b2eaf3a047153e53353d63",
+      "flags_hash": "f7cc28cfc4c56e9e3fb3"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdperiodnode.c",
+      "version": "310cb37508ddb0c3b1a0",
+      "hash": "6aca77dc79dbcf3ca0dffdd8855d264f0609383483702226faa5368e59f9ad5c",
+      "object_hash": "dccb533345b001c81a782e64cb6505dcaf1d12c7ed2e452b3e3c969313c6b1e5",
+      "ast_hash": "18bac834319f04e5a9bed2cb49e496d0fa82d63f4e2fd22e7f7e03a2d5ffea51",
+      "flags_hash": "35a930ba4f2bb422ad4b"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdrepresentationbasenode.c",
+      "version": "f8e6bc47600c43127116",
+      "hash": "bed8314f48cf820a03be5e2455255678906c6370c0c97cd45496edd19690c6cd",
+      "object_hash": "4a8b0db449f22cc7aad7e11a8056d13d52a2c475441fb8ffee2cf6b04f2f9190",
+      "ast_hash": "548a09fb60f4f737d080e99fabdd1342740cf80ea54824d9714065a8a4b8cce5",
+      "flags_hash": "da627a335a5b511c6d8d"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdmultsegmentbasenode.c",
+      "version": "84c4a3094d99b7fc79a7",
+      "hash": "1bf903339cc735eb67c5d1883952d25fbfe45e493c31827e7a48bb06d1bae97a",
+      "object_hash": "0718b6360e4178c1619552c64d36aff09133df727b8cdda2be525d49d2bec06f",
+      "ast_hash": "4da7fd50a9e25b42f98af2aa899615037298f813c556edbf8bd3fc7b05d1ff62",
+      "flags_hash": "f8ded12b00c3c37d0693"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdrepresentationnode.c",
+      "version": "8ab596b43a66cc73531b",
+      "hash": "d7d79e14659a0f2ef1b787b4d167017cb5bdf722e56f77c29d70e14c9eeec40f",
+      "object_hash": "dbe4b848aaa05bdefe7df98162b07e6dc4b562a1d0e74e00cd83f06425329b88",
+      "ast_hash": "9be998c488d5011b9081b965cec7648952dc21ea933f5a95584bbaef69ca3a9b",
+      "flags_hash": "1683f0f6a60848278874"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsubrepresentationnode.c",
+      "version": "b65c71fc81fc8d2e2eef",
+      "hash": "5e0f722b097928e796f6fb2afa87605fb3ea65c03a8715aa9b98d5609ef15bce",
+      "object_hash": "17bf9de56bcfb24a4c7f6217524e43259bb2f8e9321c5474970c9ec37dabe07f",
+      "ast_hash": "3a956189ba109ef32b9680407a491c6ebc39c958de0e51ef4bf7a9735182a10b",
+      "flags_hash": "1b015706ae234b906baf"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdcontentcomponentnode.c",
+      "version": "f1913739d19b238021dc",
+      "hash": "d9018990bafead8e6af0df2482216e4403dd9709bebe32c34f7d75eae41657a8",
+      "object_hash": "f411208ce1bade848eef1c1863d5a3b3c3e09af278c11dbc06eb535a83df49f1",
+      "ast_hash": "6a2572331d0badaee17fc8f81ac4eee869f13557f0e08ea1a5ef40e4eb845f14",
+      "flags_hash": "8237bf82b0080cecab41"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdadaptationsetnode.c",
+      "version": "7fffe9302fe6579a67cc",
+      "hash": "787158c34a27570d33632936ef8a08a9986305e53c9c4d2ceaac4d32b49e3dfd",
+      "object_hash": "2e6c50bf5d40e2ccccb1d8e2b49224d37480bb6fc2b5088b445f7d1b327b328b",
+      "ast_hash": "97fe4be2378d196ac89daa3d647d3a9866d3eaaf7cc0b7c198e8087588ab0ba3",
+      "flags_hash": "0806a6cc5421992d94af"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdsubsetnode.c",
+      "version": "8ae15c5d846f17735f58",
+      "hash": "8b4a6c81958523b6472600af7d4d04a7496e4b95536eea8b786062294a26cda7",
+      "object_hash": "d82d8810c5314a5f2f4c8e4e2a32096b44be685b7dab581f09c25259c115edae",
+      "ast_hash": "e06f64b8e454825187831cab50c462926822dee60faee7576b3b7334458eebee",
+      "flags_hash": "374e02fbf07866f1bdb1"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdprograminformationnode.c",
+      "version": "5f201557d233f2337553",
+      "hash": "0567d5cc557ab6670a93554118c768ed2e3d02bfaf9ab41e7f29577f6a7825f2",
+      "object_hash": "e1e0bc56583bb96a9e8af7d73830665e5708aed38bdefaad007aa76cf46e7516",
+      "ast_hash": "c830563052b7991a123ba0f5bb325b530eedfb5e2581821baba2570d32da19e8",
+      "flags_hash": "c8f5d353b0d105a8a360"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdlocationnode.c",
+      "version": "456cb6f2643cd8337b6b",
+      "hash": "e3956a71d94a60786153f2071ccdd5c582fc37ebaa9498ddc8c69e12024a0acc",
+      "object_hash": "f7832ec31266593eb1de4f9f658a3ce55904370f1eba56a94466929fa77aed58",
+      "ast_hash": "bc701c2fed5fd0e4d1928a66ed478cc389846fba01a59373aafe8eb3e97d2f8a",
+      "flags_hash": "be3f23428494e2bc21a1"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdreportingnode.c",
+      "version": "c2bab3d748acc50c34aa",
+      "hash": "0e9ee9a514c27307f5a6693f44abf535308ad572b04dba9c4c98ba61e8500f5a",
+      "object_hash": "5a45a5d5570873b238ac03efcca3186b46fe8e32203c504112eff7fbebd23525",
+      "ast_hash": "22cda73e197f08350c2739b469482c5b5be597983e69f992324e6554405511e6",
+      "flags_hash": "84b5cd9f01897e1c5f89"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdurltypenode.c",
+      "version": "d04b0a45ce22f3e70b9e",
+      "hash": "b4b37cedac796462099f50b5e8ef68098417d0ac864ca3452742daec700738e0",
+      "object_hash": "1d43c9292320db9c1b1ba871835beb80c185f75ae59ca49ab21f825e3e69fc96",
+      "ast_hash": "796e8e8b8bdd780f488fe131331d0f66deeb654a977e41426e31350efffabb65",
+      "flags_hash": "f3268610b1b64af687e6"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpddescriptortypenode.c",
+      "version": "5c1187553d3bd9bd22db",
+      "hash": "1e037b52e7400a521d2fe58ae579ac8c5f25d662dff18f93c2b8f863a65869a4",
+      "object_hash": "11de1731f3a906d13a0db020e99f2e0d2a1dd38100292268c1513b9d700cbe55",
+      "ast_hash": "c26dbc330e3d812ca028a272b6dffea9a13976a5aca7c1309a366b82c2635b5e",
+      "flags_hash": "cad6fec0b020c323934e"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstxmlhelper.c",
+      "version": "7905249d8bb5d98440d5",
+      "hash": "a18b1eba8454a78e6c3d4f511ce7d07e2e15f9b721e9c6a3d617bbfe423cf8a0",
+      "object_hash": "2370443f5a6653ddc176ea2725d1916691929d733b61a73d89ecee9c49bbade2",
+      "ast_hash": "eca32b85ed2bdc67f835d71f9e5eb176326d98f13246038c51b5abea8ca6a756",
+      "flags_hash": "c9c99e6a6d89c1e40988"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdhelper.c",
+      "version": "a3378e6d377c983f033e",
+      "hash": "82c768f4e376a34115a2a4c46d420e9c98a4305211b957799ac2071be85b504f",
+      "object_hash": "5fc46715b33ef63fde023341cec3ccd9135bc089bfb0e5361fd86534aee56f42",
+      "ast_hash": "40e950b80c1c271206603994e777d1ab0d47d79efe73e51039ba93012fda440d",
+      "flags_hash": "d27342588de5814cdc72"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdparser.c",
+      "version": "c7a3933c7435063bab0c",
+      "hash": "d62f0c579f2c438c2741326b0a44130721e6c023eda4a2a31c6f8d5c0ec75d64",
+      "object_hash": "bc262456a724a767ef26bc6eeeedd3031e05d33d5e0779f0faba625407e5bb37",
+      "ast_hash": "fe84bdfae0b587eb8042f6da0a9cb08d85d96474fec7fca6292770fc0f01cf13",
+      "flags_hash": "f35287a3c06d0468ec9b"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/dash/gstmpdclient.c",
+      "version": "2f6db6a67ee251236137",
+      "hash": "e3018d0086b784c5ee64d9470d4b7dabd052f5b8277315791b9080cc1a6d4c5f",
+      "object_hash": "e62f53967d9792985c9119022d4ba6540538abea9ab85f3264687ea0324257be",
+      "ast_hash": "71e9405f2a74622e7ce7786775acd7b9893d4329fed9f295c7b0eef46f49d932",
+      "flags_hash": "85d5520708761a4c8280"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/mss/gstmssdemux.c",
+      "version": "e0f7607cf66296a4f06d",
+      "hash": "90612d0512ec1cd79e27a71c5060f69ff9c1cb37037dcc29cd86eaa5c01f209f",
+      "object_hash": "bd0e1558bfb7a3438ef6b562707fac4517f109a7eca852ca7871868a8482451b",
+      "ast_hash": "4c13280b33fbe2c227142ecbf951428a8042b3d9136c0609cb971847ff596a89",
+      "flags_hash": "9b871309a3045a05e2bd"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/mss/gstmssmanifest.c",
+      "version": "be44b5c98601a8db19e3",
+      "hash": "dd49c03348dd0bac4517d8682a7f5b7c3c085626dba6ba2b71c7aae7a11d0106",
+      "object_hash": "4a3219c41b3b9a08ebb7a80b36c5cad4d5966c2522b609809d0ae1feaf264ce8",
+      "ast_hash": "65680c342bb63a5a29a0ddf15ef44bc7b5cd669d9350b7c4e9d08a1d9d2831e1",
+      "flags_hash": "42305111218a9edddbad"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/mss/gstmssfragmentparser.c",
+      "version": "414df394780f046c827d",
+      "hash": "ff03edf355a728208cd0c79d48a9223fec27c07f532ee7a7e5aabe10d72bab9c",
+      "object_hash": "0222c053f7ae1aeb58103f10421b47990cdda61efe5325444ac2d44f9b4b5e90",
+      "ast_hash": "043f9e535e1fb8cdf70577e3942e5e4b4f85519265da5271d174e4efe8cafe0e",
+      "flags_hash": "35f75107783a7920d346"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/gsthlsdemux.c",
+      "version": "fd55ad12582d93be3382",
+      "hash": "558680466426a044389763ae38a3eb3b8a3a1cc64f4395bda448d9d2bb581c53",
+      "object_hash": "1fee3de05118227a096aab9fc35936a05227483b6ef361197cc6e61c586066c1",
+      "ast_hash": "086d99da905f7d75f4ceee5293454d711194fbc4104d46e44ce1736fae1f4444",
+      "flags_hash": "0075547212c4d9b565f2"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/gsthlsdemux-stream.c",
+      "version": "c1fa6f778029c7e5019b",
+      "hash": "82062aec60000ae7914690a2430c037c525a5ce430c300b2af320787b6da04b8",
+      "object_hash": "c904a62b94877b125cc41af64b0466e4a36bd8d49c1cfa31bb93b73219168265",
+      "ast_hash": "6bf4a602d5e29b57eb2c359215217a53f7287ed200a2084b55fabb8f679a084a",
+      "flags_hash": "8575d4daeed7766b8dc9"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/gsthlsdemux-playlist-loader.c",
+      "version": "41f82fad9c1feb88c344",
+      "hash": "eb5df414cafe5b0e2a0a7f211e28af3a0fa1798317dcce2cba266c0f109e72ae",
+      "object_hash": "bd2b67b679b26f081269a6c52197abb04cfb1a7ade6be3e03da4fb3170d1e41e",
+      "ast_hash": "78dcc1d64618c2d4e5a7af42e1a27465fbf28579440dd67fe8671cd2eefd87cb",
+      "flags_hash": "2bb2acd88826ffc154a2"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/gsthlsdemux-preloader.c",
+      "version": "49e807aa43207f89f88b",
+      "hash": "db77b2b52827a9e42b3920cc7db46cc159a305184feb7e2172b5042b9e11c9ac",
+      "object_hash": "e8508d35989584826f87cc0bd0120357dda69443b3ce3995a4571387f3c5278a",
+      "ast_hash": "003ada7bd6d6defa3bca5f8c72e28bb4e571f4c7cc45a995ee26591c77114d51",
+      "flags_hash": "8c2d31c0998043465252"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/gsthlsdemux-util.c",
+      "version": "6a96d3702db522ed6787",
+      "hash": "9cb740898a8665ba80c9080e38ad221ffb1905ca63dd8b3fae52155327efa96f",
+      "object_hash": "7aa9203de6b58eee1855e0b80f4b5c35158f259b83435e74f5c36f47dc7d6f43",
+      "ast_hash": "0dd28e19625a377645267d641ae00b327b219edfc5813e66daa65c0ec806e23b",
+      "flags_hash": "1d535ed62928531d8c3e"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/gsthlselement.c",
+      "version": "f64572cabaa03ceb7ed1",
+      "hash": "0cd15c9a89cfe94b573ab886c60a83de299475134e13262e07c43b01dbe288ca",
+      "object_hash": "28c2d8e2c803e8c4476fc7c2a220bec15754563ded26d30714bb66efd815cf36",
+      "ast_hash": "5fd9f642a8d477e966a291b846824e25a79a80aca41770858c14fb3aa8edd1ca",
+      "flags_hash": "c196c76eee902d212724"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-good/ext/adaptivedemux2/hls/m3u8.c",
+      "version": "91ef14f0c924d886a09e",
+      "hash": "7daaffa2f4f0bd8de308e1ccbdeb7a1f6180a0d17edfa4f83ed912191761965e",
+      "object_hash": "5c9e13aaf02ce7587f15d20d0a90ffd1fa620944ffe911a614111fcea2a6ae25",
+      "ast_hash": "9158e6efdd7053efa6de984663246ba9e175b64b6fa5327729a7b0c2ee64fbdf",
+      "flags_hash": "c9d74e98a2190b1ad285"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctions.c",
+      "version": "2939cf8559441a41a37e",
+      "hash": "ac3850c2f9ec6b996298f76991dca4e035d48824e040042922c2eb49951418b0",
+      "object_hash": "7c15f70f698adfa4dba90e5537e7fe46d021b44b1f2bb275ba50292251a88443",
+      "ast_hash": "ca880289c75a17c7070fb02e814ce5a80fbfb5aab18c1e155dd44caf4e5e506c",
+      "flags_hash": "3b865cacfcc0d9cec299"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctionsdata.c",
+      "version": "840a98915f9bcbfa62cf",
+      "hash": "2a5a7a413a692561595ad51769c66ad3294a694527f6ab6f806f172384057154",
+      "object_hash": "e80cb6f6bbf16df0c40de3394fe23ebeca619d800a395aebb7951a2b3717013a",
+      "ast_hash": "cfd07ac4b3ed3351b5e6b4def939bccd098434e04c82866858434c55d11a0720",
+      "flags_hash": "98f66f18ebafc091eea4"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctionsplugin.c",
+      "version": "16c7b55c25b8b93df2d8",
+      "hash": "ae622b8fd4393682efa1e036d582b5a887f7a9bfd816038d0d18ddbb4a336658",
+      "object_hash": "da136054256f45affb19e0e7db1e7d7dbc04d04d5038eac971e80f89bb8e0358",
+      "ast_hash": "c1c84fb972b737d096cf5674f69b6e3310313a7ed95dfcb4c94c25dc4a9bbc20",
+      "flags_hash": "49ba8f6540aad31c5626"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctionsriff.c",
+      "version": "a1b2fe7a5e5192ce4faf",
+      "hash": "3f8f0c8262bb981ad6a1b293ad6d2bf6f3c5a55d93d7e392d6f474297a402f97",
+      "object_hash": "a75f06a46916d975fc96ed243ae12d634430f8d1f1d07385d827d19c1b809e08",
+      "ast_hash": "bb9204e79c6f85815aedea906396e2c723b210d4c2cd667ffed14378e5f2a045",
+      "flags_hash": "4c12937f0e645ca994d8"
+    },
+    {
+      "package": "gstreamer",
+      "file": "gstreamer/subprojects/gst-plugins-base/gst/typefind/gsttypefindfunctionsstartwith.c",
+      "version": "a199cda8cedda3987ac0",
+      "hash": "a195a0c9a893374d9deb8bab7aacd3d4ed35a02e3f9e3af10ae6a1a8888e7803",
+      "object_hash": "1f0969152472b6e7b124d64a13c6f321d3bf5f63ed4695c8c32934aadbfdbba1",
+      "ast_hash": "49d6715224aadf560d303a60818432df92a68071cfb649252b010390660855d4",
+      "flags_hash": "1b60ffd45900b8e3c888"
+    }
+  ]
+}

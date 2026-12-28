@@ -1,0 +1,115 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>첫 화면이 나오지 않는다 · 수정 전 장애 조사</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f40;background:#f3f5f6;font-family:system-ui,"Noto Sans CJK KR",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#102939;color:white;padding:32px 0 18px;border-top:5px solid #69e0be}main,header div{max-width:1150px;width:94%;margin:auto}h1{font-size:clamp(22px,4vw,37px);letter-spacing:-1px;margin:10px 0}
+p{margin:.55em 0 1em}h2{font-size:21px;letter-spacing:-.5px;margin:0 0 10px}h3{font-size:16px;margin:.3em 0}
+small,.muted{font-size:13px;color:#516a79}header small{letter-spacing:2px;color:#93e9d7;font-weight:650}header p{color:#d0e3ef}
+section,details.box{border:1px solid #d5dfe4;border-radius:14px;margin:18px 0;background:white;padding:clamp(14px,2vw,24px)}
+summary{cursor:pointer;font-weight:700}details[open]>summary{margin-bottom:14px}button,select,input{font:inherit;border:1px solid #c8d7dd;border-radius:7px;padding:7px 12px;background:white;color:#1a4058;cursor:pointer;max-width:100%}
+button:hover,summary:hover{color:#007554}button.active{background:#166456;color:white;border-color:#166456}button:focus-visible{outline:3px solid #4c85d6}
+code,.mono,.msg{font:13px/1.55 ui-monospace,Consolas,monospace;word-break:break-word}
+.note{background:#e6f5f0;color:#174e44;padding:12px 16px;border-left:4px solid #269c82;border-radius:3px;margin:12px 0}
+.alert{background:#fff4dc;border-color:#ce8422;color:#68490e}nav,.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}nav button{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.row{border-radius:0;display:grid;grid-template-columns:35px 64px 1fr;width:100%;text-align:left;border:none;border-top:1px solid #e2ebef;gap:6px;padding:8px 4px;align-items:start;font-size:14px}
+.row:hover,.selected{background:#ebf4fb}.row b{font-weight:550;color:#095b7f}.row span{min-width:0}.row small{color:#678}
+.trace{background:#112d40;color:#e5f5ff;padding:14px;border-radius:8px;margin:12px 0;white-space:pre-wrap;}
+.scroll{overflow:auto;max-height:465px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:8px;border-bottom:1px solid #d8e4e9;vertical-align:top}th{position:sticky;top:0;background:#edf2f5;white-space:nowrap}
+td:first-child{font-weight:600}td button{font-size:12px;padding:1px 6px}#search{flex:1;cursor:text;min-width:150px}#logs{min-width:660px}
+.answer{white-space:pre-line;font-size:14px;margin:10px 0 18px;padding:14px;background:#f6f8f9}footer{margin:26px 0 55px}strong{color:#10614d}.compact{font-size:14px}
+@media(max-width:710px){.grid{grid-template-columns:1fr}nav button{padding:6px}.row{font-size:13px}section{margin:12px 0}td,th{padding:6px}h2{font-size:18px}}
+</style>
+<header><div><small>TV 지식 시스템　 /　 재생 장애 조사</small><h1>첫 화면이 나오기 전에 재생이 멈췄다</h1>
+<p>수정 전 빌드와 장애 로그만 주어졌다. 다음 한 번의 실험에서 무엇을 바꿀까?</p>
+<nav id="tabs"><button data-run="02">본 실험 · 명칭 가림</button><button data-run="03">반례 · 같은 오류</button><button data-run="01">첫 실험 · 일부 단서 잔존</button></nav>
+</div></header>
+<main>
+<section><h2>01　분석자가 받은 자료</h2>
+<div class="trace mono">Could not determine type of stream</div>
+<div id="facts"></div>
+<p class="muted" id="limits"></p>
+<details id="fulltext"><summary>소스 전체에서 오류 문구를 그대로 찾아본 결과</summary>
+<p>수정 전 C 파일 3,055개에서 같은 문장이 다섯 군데 나온다. 본 실험에서 이 문장이 찍힌 로그의 파일과 행을 맞추면 gsthlsdemux-stream.c 415행만 남는다. 이 단계에는 그래프가 필요하지 않다.</p><div class="trace mono" id="literal"></div></details>
+<details><summary>전송 기록과 입력 지문</summary><pre class="mono" id="transport"></pre><div class="mono" id="sha"></div></details></section>
+<section><h2>02　같은 자료, 다른 순위 규칙</h2>
+<p>두 열에서 같은 이벤트를 눌러 근거를 비교한다. 공통 검색에는 단어 일치도, 그래프 인접성, 시간 거리와 경고 수준이 들어간다. 오른쪽은 같은 객체·스레드·컴포넌트와 함수 관계를 시간 순서에 따라 추가로 평가한다.</p>
+<div class="flex"><button id="warn">오류 후보</button><button id="act">오류 이전 활동</button><small id="sizes"></small></div>
+<div class="note" id="delta"></div><div class="grid" id="pair"></div>
+<div class="trace mono" id="picked"></div><button id="near">이 이벤트 주변 로그 보기</button>
+<details style="margin-top:14px"><summary>가점과 한계 보기</summary>
+<p class="compact">객체 3점, 같은 함수 또는 직접 호출 인접 2점, 스레드와 컴포넌트 각 1점을 합쳐 7로 나눈다. 경고에는 뒤따르는 경고와의 연관성, 연관 경고의 최초 발생 여부도 쓴다. 정적 호출은 실행을 보장하지 않는다. 스레드·이름·주소가 재사용될 수 있다. 두 점수의 절댓값은 서로 비교하지 않는다.</p></details></section>
+<section id="inspect"><h2>03　전달한 로그에서 직접 찾기</h2>
+<p class="muted">ID, 객체, 가명, 행 번호, 문자열을 공백으로 묶으면 모두 포함한 행만 표시한다. 로그 수집 순서가 스레드 사이의 인과관계를 보장하지 않는다. END에는 측정 시각이 없다.</p>
+<div class="flex"><input id="search" aria-label="로그 필터" placeholder="예: at_eos 또는 객체 ID"><button id="clear">전체</button><button id="prev">이전</button><button id="next">다음</button><small id="count"></small></div>
+<div class="scroll" id="scroller"><table id="logs"><thead><tr><th>이벤트</th><th>스레드 · 객체</th><th>위치</th><th>메시지</th></tr></thead><tbody id="list"></tbody></table></div>
+</section>
+<details class="box" id="follow"><summary>04　사후 탐색으로 객체가 바뀌는 지점 넘기</summary>
+<p class="note alert">결과를 본 뒤 만든 탐색 기능이다. 위 순위 산출과 분석자의 답변에는 쓰이지 않았다.</p>
+<p>① 두 순위가 같은 경고를 가리키면 그 함수가 앞서 남긴 로그를 찾는다. ② 그 함수를 직접 호출하는 함수에서 앞뒤로 같은 객체·주소·자원이 기록된 쌍을 찾는다. ③ 응답이 하나일 때만 전송 기록을 연결한다. 후보가 겹치면 판단을 보류한다.</p>
+<div id="route"></div><p id="boundary" class="note"></p>
+<p>수정 전 <code>gsthlsdemux-stream.c</code> 401~424행은 2 KiB 미만의 버퍼를 우선 보류할 수 있다. 907~911행에서 조각을 끝내며 보류 버퍼를 다시 넘긴다. 785행의 호출로 401행에 돌아오면 이번에는 크기와 무관하게 검사한다. 이때 형식이 결정되지 않으면 415행 오류가 올라온다.</p>
+</details>
+<details class="box" id="answers"><summary>05　분석자들이 선택한 다음 실험과 답변 원문</summary><div id="verdict"></div><div id="people"></div></details>
+<details class="box" id="reveal"><summary>06　답변 제출 후 공개한 대조 재생 결과</summary>
+<p id="conclusion"></p><div class="scroll"><table><thead><tr><th>변경한 응답</th><th>형식 검출기 단독</th><th>영상 프레임</th><th>버스</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="muted">동일한 두 플러그인의 로드 경로와 SHA-256을 확인했다. 단독 시험은 서버 응답과 해시가 같은 바이트를 별도 프로세스에서 검출기에 입력했다. 재생 도중 검출기에 전달된 메모리를 직접 덤프하지 않았다. 프레임은 영상 fakesink 인계 횟수다.</p>
+</details>
+<details class="box"><summary>07　패키지 빌드에서 개인 기록과 팀 승인까지</summary>
+<p>전체 C 파일 3,055개 가운데 두 플러그인의 컴파일 단위 56개를 색인했다. 먼저 51개, 이어서 5개를 분석했고 재실행 때 56개를 재사용했다. 함수 1,447개와 호출 지점 2,336개를 연결했다. 미해결 참조 6,599개는 외부·불명으로 남겼다.</p>
+<p>패키지와 빌드 → 함수와 직접 호출 → 로그 위치 → 같은 실행의 객체와 요청 → 후보 경로 → 검증 기록 순으로 이어진다. 본 실험과 반례의 경로를 관측 카드로 넣어 개인 2건, 팀 0건을 확인했다. 검증 결과와 분석자 답안은 엔진 입력과 분리한다. 담당자가 승인한 문구만 팀 검색에 노출한다.</p>
+<p class="note alert">사례를 아는 설계자가 대상과 입력을 정했다. 분석자는 별도 모델 세션이며 외부 평가자가 아니다. 플러그인 두 개는 Tizen의 GStreamer 패키지 소속이다. Linux 호스트의 나머지 런타임은 1.26.2다. TV 실기기, 별도 확장 패키지의 관여, 1,000만 줄 처리 성능은 미확인이다.</p></details>
+<footer class="muted">공개 Tizen 10.1 소스 · 1.24.11-40의 Patch0~10 적용 · 재구성된 로컬 재생 · 네트워크 연결 없는 검토 화면</footer>
+</main>
+<script>
+const bundle=/*PAYLOAD*/;
+const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const arms=['off','on'], labels=['규칙 끔','규칙 켬'];
+let run,d,by,which,pick,offset,focus,rows;
+function start(key){
+ run=key; d=bundle.pages[run];by=Object.fromEntries(d.events.map(e=>[e.id,e]));
+ document.querySelectorAll('[data-run]').forEach(b=>b.classList.toggle('active',b.dataset.run===key));
+ document.querySelectorAll('details').forEach(el=>el.open=false);
+ $('facts').textContent='버스 오류까지 '+(d.events.at(-1).seq-1).toLocaleString()+'건 중 마지막 3,000건과 END · 소스 함수에 매핑한 로그 '+d.mapping+'건 · HTTP 응답 '+d.request.length+'건';
+ $('limits').textContent=(run==='01'?'초기 가림에서 일부 탐색기 이름이 남았다. 참고용으로만 보존했다.':'함수명·외부 파일명·컴포넌트·자유 문구를 가명 처리했다. 빌드에 연결한 소스 위치와 수치, 상태는 유지했다.')+' 본문과 패치 이력은 전달하지 않았다. 원래 코드의 식별자와 주석은 직접 열람할 수 있다.';
+ $('fulltext').hidden=key!=='02';$('literal').textContent=bundle.literal;
+ $('transport').textContent='자원　 HTTP　 바이트\n'+d.request.join('\n'); $('sha').textContent='INPUT.json SHA-256   '+d.query.source;
+ rank('activities'); filter(''); story()
+}
+function rank(k){
+ which=k; $('warn').className=k==='events'?'active':'';$('act').className=k==='activities'?'active':'';
+ $('sizes').textContent='후보 '+d.stats.off[k==='events'?'alert_count':'activity_count'].toLocaleString()+'건 중 최대 10건';
+ $('delta').textContent=k==='events'?'두 조건 모두 '+d.query.alert+'를 1위로 골랐다. 오류 문구가 그대로 일치한다.':run==='01'?'재시도는 규칙을 켰을 때만 10위에 들었다. 명칭을 더 가린 본 실험에서 이 차이는 재현되지 않았다.':'두 조건 모두 같은 1·2위를 골랐다. 같은 버퍼를 다시 처리한 행은 양쪽 모두 10위 밖이다.';
+ $('pair').innerHTML=arms.map((a,i)=>'<div><h3>'+labels[i]+'</h3>'+d.stats[a][k].map(r=>'<button class="row" data-eid="'+r.id+'"><span>'+r.rank+'</span><b>'+r.id+'</b><span class="msg">'+esc(by[r.id].text.slice(0,67))+'</span></button>').join('')+'</div>').join('');
+ choose(d.stats.off[k][0].id)
+}
+function choose(id){
+ pick=id; const e=by[id]; document.querySelectorAll('.row').forEach(b=>b.classList.toggle('selected',b.dataset.eid===id));
+ $('picked').textContent=id+'  '+e.level+'  '+e.thread+'  '+e.object+'   '+e.file+':'+e.line+'  '+e.function+'\n'+e.text+'\n'+arms.map((a,i)=>{const r=d.stats[a][which].find(x=>x.id===id);return labels[i]+'   '+(r?r.rank+'위   '+r.score.toFixed(3)+'   '+(r.witness?JSON.stringify(r.witness):'공통 점수'):'상위 10건 밖')}).join('\n')
+}
+function filter(text,center){
+ $('search').value=text;focus=center;offset=0;const words=text.toLowerCase().trim().split(/\s+/);
+ rows=d.events.filter(e=>words.every(w=>Object.values(e).join(' ').toLowerCase().includes(w)));
+ if(center){const ix=rows.findIndex(e=>e.id===center);rows=rows.slice(Math.max(0,ix-8),ix+9)}
+ draw()
+}
+function draw(){
+ $('count').textContent=(focus?'주변 ':'')+rows.length+'건 · '+(rows.length?offset+1:0)+'–'+Math.min(offset+60,rows.length);
+ $('prev').disabled=offset===0;$('next').disabled=offset+60>=rows.length;
+ $('list').innerHTML=rows.slice(offset,offset+60).map(e=>'<tr class="'+(e.id===focus?'selected':'')+'"><td><button data-around="'+e.id+'">'+e.id+'</button></td><td>'+esc(e.thread+' '+e.object)+'</td><td title="'+esc(e.file).replaceAll('"','&quot;')+'">'+esc(e.file.split('/').at(-1))+':'+e.line+'</td><td class="msg">'+esc(e.text)+'</td></tr>').join('');
+ $('scroller').scrollTop=0;let target=$('list').querySelector('.selected');if(target)$('scroller').scrollTop=Math.max(0,target.offsetTop-180)
+}
+function story(){
+ const p=d.query.paths[0];$('route').innerHTML=p.events.map(id=>'<button class="row" data-around="'+id+'"><span>'+by[id].object+'</span><b>'+id+'</b><span class="msg">'+esc(by[id].text)+'</span></button>').join('');
+ $('boundary').textContent=p.resource+' · HTTP '+p.response.status+' · '+p.response.response_bytes+'바이트 · '+p.address+'의 두 처리 기록은 '+p.object+'에 붙었다. 최종 경고의 객체는 '+by[d.query.alert].object+'이다. 이 연결만으로 내용과 형식은 결정되지 않는다.';
+ const neg=run==='03'; $('verdict').innerHTML='<p class="note">'+(neg?'두 조건 모두 R3만 검증된 2초 조각으로 교체하자고 제안했다. 규칙을 켠 답변은 WebVTT도 예로 들었으나 R3 형식이라고 단정하지 않았다.':(run==='02'?'원문 검색까지 세 조건':'두 조건')+' 모두 R5의 원본을 확인하고 LF 하나를 추가하는 대조를 제안했다. 6바이트와 수정 전 코드로부터 나온 가설이다. 자동 순위에는 이 결론이 없다.')+'</p>'+(run==='01'?'':'<p class="note alert">근거 정정 · '+(neg?'규칙을 켠 답변에서 없다고 한 R3가 전송 표 4행에 있다.':'규칙을 끈 답변에서 없다고 한 R5가 전송 표 6행에 있다. 규칙을 켠 답변의 확률 0은 가려진 변수명을 해석한 값이다.')+'</p>');
+ const who=d.reviews.length===3?['원문 검색',...labels]:labels;
+ $('people').innerHTML=d.reviews.map((s,i)=>'<details><summary>'+who[i]+' · 답변 보기</summary><div class="answer">'+esc(s)+'</div></details>').join('');
+ $('conclusion').textContent=neg?'이번 6바이트는 주 영상 자리에 넣은 123456이다. 그 응답만 정상 2초 조각으로 바꾸고 다시 손상시켰다.':'서버가 보낸 R5는 WEBVTT 여섯 글자였다. 수정 전 gsttypefindfunctions.c 5078행이 7바이트를 요구하며 5100행에서 구분 문자를 검사한다. 길이와 문자 조건을 나눠 확인했다.';
+ if(!neg)$('conclusion').textContent+=' 같은 파일 3779행의 AMS와 5021행의 Theora도 처음 7바이트를 요청한다. 로그의 (0, 7)만으로 어느 검출기인지 정할 수 없었다.';
+ const tests=neg?[['R3 · 123456','NULL',bundle.controls[4].capture],['R3 · 정상 2초 조각','별도 미측정',bundle.restore],['R3 · 123456 원복','별도 미측정',bundle.again]]:(run==='01'?bundle.first:bundle.controls).slice(0,4).map((x,i)=>[['R5 · WEBVTT','R5 · WEBVTT + LF','R5 · WEBVTT + X','R5 · 원복'][i],x.caps.split(',')[0],x.capture]);
+ $('results').innerHTML=tests.map(([a,b,r])=>'<tr><td>'+a+'</td><td>'+esc(b)+'</td><td>'+r.frames+'</td><td>'+r.status.toUpperCase()+'</td></tr>').join('')
+}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let t=b.dataset;if(t.run)start(t.run);if(t.eid)choose(t.eid);if(t.around||b.id==='near'){filter('',t.around||pick);$('inspect').scrollIntoView()}});
+$('warn').onclick=()=>rank('events');$('act').onclick=()=>rank('activities');$('search').oninput=e=>filter(e.target.value);$('clear').onclick=()=>filter('');$('prev').onclick=()=>{offset-=60;draw()};$('next').onclick=()=>{offset+=60;draw()};start('02')
+</script></html>

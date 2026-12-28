@@ -1,0 +1,1108 @@
+{
+  "method_version": "1.0",
+  "display_limit": 10,
+  "runs": [
+    {
+      "run": "r01",
+      "symptom_ids": [
+        "END"
+      ],
+      "endpoint_matches": [
+        "E22806",
+        "E22808",
+        "END"
+      ],
+      "endpoint_rule": "last substring",
+      "off": {
+        "events": [
+          {
+            "id": "E22806",
+            "score": 2.53518242,
+            "features": {
+              "bm25": 1.0,
+              "flat_walk": 1.0,
+              "proximity": 0.20184909,
+              "severity": 0.33333333
+            },
+            "emitted_at": [
+              "S2bbd6ef5cbfacd8fdee7"
+            ],
+            "witness": null,
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "E22827",
+            "score": 1.37449079,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.39417362,
+              "proximity": 0.30103,
+              "severity": 0.33333333
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "E22822",
+            "score": 1.31731709,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.38207189,
+              "proximity": 0.25595802,
+              "severity": 0.33333333
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "E22810",
+            "score": 1.31545851,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.42586142,
+              "proximity": 0.21030992,
+              "severity": 0.33333333
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "E22815",
+            "score": 1.27963207,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.37610108,
+              "proximity": 0.22424382,
+              "severity": 0.33333333
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "E22187",
+            "score": 1.15030418,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.36399984,
+              "proximity": 0.10701716,
+              "severity": 0.33333333
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "E22185",
+            "score": 1.14845501,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.36220142,
+              "proximity": 0.10696642,
+              "severity": 0.33333333
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 7,
+            "tie_count": 1
+          }
+        ],
+        "sites": [
+          {
+            "id": "S2bbd6ef5cbfacd8fdee7",
+            "score": 2.53518242,
+            "witnesses": [
+              "E22806"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          }
+        ],
+        "objects": [
+          {
+            "id": "O12",
+            "score": 2.53518242,
+            "witnesses": [
+              "E22806"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          }
+        ],
+        "activities": [
+          {
+            "id": "E22805",
+            "score": 2.0,
+            "features": {
+              "bm25": 0.0,
+              "flat_walk": 1.0,
+              "proximity": 1.0,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "E22479",
+            "score": 1.29039929,
+            "features": {
+              "bm25": 0.90637302,
+              "flat_walk": 0.26437401,
+              "proximity": 0.11965226,
+              "severity": 0.0
+            },
+            "emitted_at": [
+              "S2bbd6ef5cbfacd8fdee7"
+            ],
+            "witness": null,
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "E22426",
+            "score": 1.15453829,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04569034,
+              "proximity": 0.11663648,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "E22382",
+            "score": 1.15215803,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04541632,
+              "proximity": 0.11453023,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "E22429",
+            "score": 1.15117464,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04217133,
+              "proximity": 0.11679183,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "E22432",
+            "score": 1.15116604,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04200572,
+              "proximity": 0.11694885,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "E22435",
+            "score": 1.15040303,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.041084,
+              "proximity": 0.11710755,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 7,
+            "tie_count": 1
+          },
+          {
+            "id": "E22163",
+            "score": 1.14911528,
+            "features": {
+              "bm25": 1.0,
+              "flat_walk": 0.04194468,
+              "proximity": 0.1071706,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 8,
+            "tie_count": 1
+          },
+          {
+            "id": "E22297",
+            "score": 1.14908268,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04569034,
+              "proximity": 0.11118087,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 9,
+            "tie_count": 1
+          },
+          {
+            "id": "E22385",
+            "score": 1.14904594,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04217002,
+              "proximity": 0.11466445,
+              "severity": 0.0
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 10,
+            "tie_count": 1
+          }
+        ],
+        "activity_objects": [
+          {
+            "id": "O12",
+            "score": 2.0,
+            "witnesses": [
+              "E22805"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "O24",
+            "score": 1.29039929,
+            "witnesses": [
+              "E22479"
+            ],
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "O39",
+            "score": 1.15117464,
+            "witnesses": [
+              "E22429"
+            ],
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "O40",
+            "score": 1.15116604,
+            "witnesses": [
+              "E22432"
+            ],
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "O41",
+            "score": 1.15040303,
+            "witnesses": [
+              "E22435"
+            ],
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "O37",
+            "score": 1.14911528,
+            "witnesses": [
+              "E22163"
+            ],
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "O38",
+            "score": 1.14578073,
+            "witnesses": [
+              "E22379"
+            ],
+            "rank": 7,
+            "tie_count": 1
+          },
+          {
+            "id": "O42",
+            "score": 0.99394567,
+            "witnesses": [
+              "E22205"
+            ],
+            "rank": 8,
+            "tie_count": 1
+          },
+          {
+            "id": "O15",
+            "score": 0.99248822,
+            "witnesses": [
+              "E22215"
+            ],
+            "rank": 9,
+            "tie_count": 1
+          },
+          {
+            "id": "O47",
+            "score": 0.90447627,
+            "witnesses": [
+              "E22445"
+            ],
+            "rank": 10,
+            "tie_count": 1
+          }
+        ],
+        "activity_sites": [
+          {
+            "id": "S2bbd6ef5cbfacd8fdee7",
+            "score": 1.29039929,
+            "witnesses": [
+              "E22479"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "S5c9791c8bfaa99125c5d",
+            "score": 1.0202604,
+            "witnesses": [
+              "E22472"
+            ],
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "S0f6b44e98e2827539afe",
+            "score": 0.81373053,
+            "witnesses": [
+              "E22741"
+            ],
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "Sa0244fe495a5005aefec",
+            "score": 0.80701914,
+            "witnesses": [
+              "E22075"
+            ],
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "S0092da8102191fb7eba9",
+            "score": 0.79685773,
+            "witnesses": [
+              "E22068"
+            ],
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "S774812bf7cd2003ca0bf",
+            "score": 0.76245585,
+            "witnesses": [
+              "E22091"
+            ],
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "S57ffd405582257902583",
+            "score": 0.72832508,
+            "witnesses": [
+              "E21666"
+            ],
+            "rank": 7,
+            "tie_count": 1
+          },
+          {
+            "id": "Sebeb389fc2d15167b580",
+            "score": 0.72512451,
+            "witnesses": [
+              "E22104"
+            ],
+            "rank": 8,
+            "tie_count": 1
+          },
+          {
+            "id": "S7881176dc1db30c7c828",
+            "score": 0.72195488,
+            "witnesses": [
+              "E22480"
+            ],
+            "rank": 9,
+            "tie_count": 1
+          },
+          {
+            "id": "S46c03d9f85d7856730b5",
+            "score": 0.71338048,
+            "witnesses": [
+              "E21656"
+            ],
+            "rank": 10,
+            "tie_count": 1
+          }
+        ],
+        "activity_leaders": [
+          "E22805"
+        ],
+        "activity_reference": [
+          "E22806"
+        ],
+        "alert_count": 7,
+        "activity_count": 2968,
+        "leader_ids": [
+          "E22806"
+        ],
+        "chain": [
+          "E22805",
+          "E22806",
+          "END"
+        ],
+        "abstain": [
+          "Causation is not established by observational associations."
+        ],
+        "chain_basis": "sequence only",
+        "next_inspection": "Inspect the leading alerts' emission conditions and direct callers. Trace the object or thread through the earlier activity. Reject the link if the condition was absent or the executions were independent."
+      },
+      "on": {
+        "events": [
+          {
+            "id": "E22806",
+            "score": 3.10661099,
+            "features": {
+              "bm25": 1.0,
+              "flat_walk": 1.0,
+              "proximity": 0.20184909,
+              "severity": 0.33333333,
+              "linked_later_alert": 0.14285714,
+              "linked_target": 0.42857143,
+              "onset": 0.0
+            },
+            "emitted_at": [
+              "S2bbd6ef5cbfacd8fdee7"
+            ],
+            "witness": {
+              "linked_later_alert": {
+                "E22810": [
+                  "thread"
+                ]
+              },
+              "linked_target": {
+                "END": [
+                  "object"
+                ]
+              }
+            },
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "E22185",
+            "score": 1.9341693,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.36220142,
+              "proximity": 0.10696642,
+              "severity": 0.33333333,
+              "linked_later_alert": 0.28571429,
+              "onset": 0.5
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_later_alert": {
+                "E22187": [
+                  "component",
+                  "thread"
+                ]
+              }
+            },
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "E22822",
+            "score": 1.60303138,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.38207189,
+              "proximity": 0.25595802,
+              "severity": 0.33333333,
+              "linked_later_alert": 0.28571429,
+              "onset": 0.0
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_later_alert": {
+                "E22827": [
+                  "component",
+                  "thread"
+                ]
+              }
+            },
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "E22810",
+            "score": 1.6011728,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.42586142,
+              "proximity": 0.21030992,
+              "severity": 0.33333333,
+              "linked_later_alert": 0.28571429,
+              "onset": 0.0
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_later_alert": {
+                "E22815": [
+                  "component",
+                  "thread"
+                ]
+              }
+            },
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "E22815",
+            "score": 1.56534636,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.37610108,
+              "proximity": 0.22424382,
+              "severity": 0.33333333,
+              "linked_later_alert": 0.28571429,
+              "onset": 0.0
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_later_alert": {
+                "E22822": [
+                  "component",
+                  "thread"
+                ]
+              }
+            },
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "E22187",
+            "score": 1.43601846,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.36399984,
+              "proximity": 0.10701716,
+              "severity": 0.33333333,
+              "linked_later_alert": 0.28571429,
+              "onset": 0.0
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_later_alert": {
+                "E22810": [
+                  "component",
+                  "thread"
+                ]
+              }
+            },
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "E22827",
+            "score": 1.37449079,
+            "features": {
+              "bm25": 0.34595384,
+              "flat_walk": 0.39417362,
+              "proximity": 0.30103,
+              "severity": 0.33333333
+            },
+            "emitted_at": [],
+            "witness": null,
+            "rank": 7,
+            "tie_count": 1
+          }
+        ],
+        "sites": [
+          {
+            "id": "S2bbd6ef5cbfacd8fdee7",
+            "score": 3.10661099,
+            "witnesses": [
+              "E22806"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          }
+        ],
+        "objects": [
+          {
+            "id": "O12",
+            "score": 3.10661099,
+            "witnesses": [
+              "E22806"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          }
+        ],
+        "activities": [
+          {
+            "id": "E22805",
+            "score": 2.57142857,
+            "features": {
+              "bm25": 0.0,
+              "flat_walk": 1.0,
+              "proximity": 1.0,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "E22479",
+            "score": 1.86182786,
+            "features": {
+              "bm25": 0.90637302,
+              "flat_walk": 0.26437401,
+              "proximity": 0.11965226,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [
+              "S2bbd6ef5cbfacd8fdee7"
+            ],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "component",
+                  "thread",
+                  "emitted_at"
+                ]
+              }
+            },
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "E22426",
+            "score": 1.72596686,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04569034,
+              "proximity": 0.11663648,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "E22382",
+            "score": 1.7235866,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04541632,
+              "proximity": 0.11453023,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "E22297",
+            "score": 1.72051125,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04569034,
+              "proximity": 0.11118087,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "E22256",
+            "score": 1.71887517,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04541632,
+              "proximity": 0.10981881,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "E22498",
+            "score": 1.41208102,
+            "features": {
+              "bm25": 0.68412446,
+              "flat_walk": 0.03563039,
+              "proximity": 0.1208976,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 7,
+            "tie_count": 1
+          },
+          {
+            "id": "E22495",
+            "score": 1.41200287,
+            "features": {
+              "bm25": 0.68412446,
+              "flat_walk": 0.03575565,
+              "proximity": 0.1206942,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 8,
+            "tie_count": 1
+          },
+          {
+            "id": "E22804",
+            "score": 1.36823819,
+            "features": {
+              "bm25": 0.0,
+              "flat_walk": 0.16587987,
+              "proximity": 0.63092975,
+              "severity": 0.0,
+              "linked_target": 0.57142857
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread",
+                  "object"
+                ]
+              }
+            },
+            "rank": 9,
+            "tie_count": 1
+          },
+          {
+            "id": "E22429",
+            "score": 1.29403178,
+            "features": {
+              "bm25": 0.99221147,
+              "flat_walk": 0.04217133,
+              "proximity": 0.11679183,
+              "severity": 0.0,
+              "linked_target": 0.14285714
+            },
+            "emitted_at": [],
+            "witness": {
+              "linked_target": {
+                "E22806": [
+                  "thread"
+                ]
+              }
+            },
+            "rank": 10,
+            "tie_count": 1
+          }
+        ],
+        "activity_objects": [
+          {
+            "id": "O12",
+            "score": 2.57142857,
+            "witnesses": [
+              "E22805"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "O24",
+            "score": 1.86182786,
+            "witnesses": [
+              "E22479"
+            ],
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "O39",
+            "score": 1.29403178,
+            "witnesses": [
+              "E22429"
+            ],
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "O40",
+            "score": 1.29402318,
+            "witnesses": [
+              "E22432"
+            ],
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "O41",
+            "score": 1.29326017,
+            "witnesses": [
+              "E22435"
+            ],
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "O37",
+            "score": 1.29197243,
+            "witnesses": [
+              "E22163"
+            ],
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "O38",
+            "score": 1.28863787,
+            "witnesses": [
+              "E22379"
+            ],
+            "rank": 7,
+            "tie_count": 1
+          },
+          {
+            "id": "O17",
+            "score": 1.24463198,
+            "witnesses": [
+              "E21650"
+            ],
+            "rank": 8,
+            "tie_count": 1
+          },
+          {
+            "id": "O42",
+            "score": 1.13680282,
+            "witnesses": [
+              "E22205"
+            ],
+            "rank": 9,
+            "tie_count": 1
+          },
+          {
+            "id": "O15",
+            "score": 1.13534536,
+            "witnesses": [
+              "E22215"
+            ],
+            "rank": 10,
+            "tie_count": 1
+          }
+        ],
+        "activity_sites": [
+          {
+            "id": "S2bbd6ef5cbfacd8fdee7",
+            "score": 1.86182786,
+            "witnesses": [
+              "E22479"
+            ],
+            "rank": 1,
+            "tie_count": 1
+          },
+          {
+            "id": "S7881176dc1db30c7c828",
+            "score": 1.29338345,
+            "witnesses": [
+              "E22480"
+            ],
+            "rank": 2,
+            "tie_count": 1
+          },
+          {
+            "id": "S943d1288dbfab4e48dab",
+            "score": 1.21864209,
+            "witnesses": [
+              "E22077"
+            ],
+            "rank": 3,
+            "tie_count": 1
+          },
+          {
+            "id": "S546789360bab8d5a1162",
+            "score": 1.19221905,
+            "witnesses": [
+              "E22106"
+            ],
+            "rank": 4,
+            "tie_count": 1
+          },
+          {
+            "id": "S5c9791c8bfaa99125c5d",
+            "score": 1.16311754,
+            "witnesses": [
+              "E22472"
+            ],
+            "rank": 5,
+            "tie_count": 1
+          },
+          {
+            "id": "Sa0244fe495a5005aefec",
+            "score": 1.09273342,
+            "witnesses": [
+              "E22075"
+            ],
+            "rank": 6,
+            "tie_count": 1
+          },
+          {
+            "id": "S0092da8102191fb7eba9",
+            "score": 1.08257201,
+            "witnesses": [
+              "E22068"
+            ],
+            "rank": 7,
+            "tie_count": 1
+          },
+          {
+            "id": "S774812bf7cd2003ca0bf",
+            "score": 1.04817013,
+            "witnesses": [
+              "E22091"
+            ],
+            "rank": 8,
+            "tie_count": 1
+          },
+          {
+            "id": "S1eea26c4b806bda9b35a",
+            "score": 0.97483683,
+            "witnesses": [
+              "E22474"
+            ],
+            "rank": 9,
+            "tie_count": 1
+          },
+          {
+            "id": "S2eda9758124bee337860",
+            "score": 0.96957997,
+            "witnesses": [
+              "E22473"
+            ],
+            "rank": 10,
+            "tie_count": 1
+          }
+        ],
+        "activity_leaders": [
+          "E22805"
+        ],
+        "activity_reference": [
+          "E22806"
+        ],
+        "alert_count": 7,
+        "activity_count": 2968,
+        "leader_ids": [
+          "E22806"
+        ],
+        "chain": [
+          "E22805",
+          "E22806",
+          "END"
+        ],
+        "abstain": [
+          "Causation is not established by observational associations."
+        ],
+        "chain_basis": "typed association",
+        "next_inspection": "Inspect the leading alerts' emission conditions and direct callers. Trace the object or thread through the earlier activity. Reject the link if the condition was absent or the executions were independent."
+      }
+    }
+  ],
+  "input_sha256": "a8b2ccdbaa453b503b0ec121d9588e947ebc76db403542f01070b09bcbdeea79"
+}
