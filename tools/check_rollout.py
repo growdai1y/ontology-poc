@@ -57,6 +57,7 @@ REVIEWS = [
 
 GROUPS = {
     "test_codegraph": "빌드 AST·변경 구간·콜백과 실행 연결",
+    "test_issue_advice": "수정 전 이슈 단서, 규칙 제거와 사후 대조",
     "test_emit_selected_ast": "선택 컴파일 조건과 오브젝트 확인",
     "test_trace_probe": "플러그인 진입·호출 지점 계측",
     "test_code_index": "타 패키지 AST·실행 범위와 연결 보류",

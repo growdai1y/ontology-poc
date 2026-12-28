@@ -1,0 +1,26 @@
+[
+  {
+    "id": "first",
+    "when": [["?api","reads-index","0"],["?api","maps-index-to","format"],["?api","format-writes","1"]],
+    "then": ["?api","consumes","first"],
+    "explain": "고정 인덱스 0에서 읽은 payload가 형식 추가 한 곳까지 이어지면 첫 항목을 쓰는 변환 후보로 표시한다."
+  },
+  {
+    "id": "loss",
+    "when": [["?site","calls","?api"],["?api","consumes","first"],["?site","argument","?collection"],["?site","outside-iteration-of","?collection"],["?site","goal","retain-multiple"]],
+    "then": ["?site","suspect","possible-loss"],
+    "explain": "여러 항목을 보존할 경로에서 집합을 순회한 뒤 집합 전체를 첫 항목 소비자에 한 번 넘기면 누락 가능성을 표시한다."
+  },
+  {
+    "id": "analogy",
+    "when": [["?risk","suspect","possible-loss"],["?risk","calls","?api"],["?other","calls","?api"],["?other","argument","?value"],["?other","rebuilt-per-item","?value"]],
+    "then": ["?risk","contrast-with","?other"],
+    "explain": "같은 API를 쓰면서 매번 단일 항목을 새로 만드는 호출부를 비교 대상으로 고른다. 기능이 동일하다고 가정하지 않는다."
+  },
+  {
+    "id": "trial",
+    "when": [["?risk","contrast-with","?other"],["?risk","argument","?input"],["?risk","upstream-filter","?input"]],
+    "then":["?risk","test","measure-count-and-reverse-order"],
+    "explain":"상류에서 먼저 후보를 좁힐 수 있으면 변환 직전 개수를 잰다. 복수일 때만 입력 순서를 바꿔 형식 의존과 순서 의존을 구별한다."
+  }
+]

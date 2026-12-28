@@ -1,5 +1,17 @@
 # 1,000만 줄 TV 소프트웨어에서 개발 경험을 조직 지식으로 바꾸는 방법
 
+## 수정 전 버전에서 이슈의 실마리를 찾는다
+
+**GStreamer #4458에서 WebRTC 응답에 두 번째 형식이 빠지면 `gstwebrtcbin.c:4782` 직전의 형식 수부터 잰다.** 같은 두 형식을 구버전 SDP API에 한 번에 전달하자 첫 번째만 남았다. 입력 순서를 뒤집으면 남는 형식도 바뀌었다. 하나씩 호출한 대조에서는 두 형식이 모두 남았다.
+
+[온톨로지 규칙을 끈 경우와 켠 경우를 같은 코드에서 비교](docs/17-issue-replay.md) · [실행 화면](docs/issue-4458.png) · [추론 규칙](examples/collection-rules.json)
+
+공개 Tizen 소스와 캐시된 SRPM이 있다면 아래 명령으로 수정 전 세 파일을 복원하고 조사 결과를 먼저 저장한다. 이어서 Linux에서 구버전과 패치 적용본의 SDP 함수를 대조한다. `../issue-lab/investigation.md`와 `../issue-lab/comparison.html`을 순서대로 연다. 패치 설명에서 질문을 재구성한 회고 사례다.
+
+```bash
+bash showcase/issue_run.sh ../tizen-input ../issue-lab
+```
+
 ## 로그에서 변경할 함수와 회귀 시험을 찾는 방법
 
 **역재생 뒤 체인 호출은 성공했는데 왜 이전 PTS의 버퍼가 비어 있을까?** 먼저 `gst-plugins-tizen/audiotp/src/gstaudiotp.c` 445행을 확인한다. 새로 만든 빈 메타버퍼에 입력 시각과 플래그만 복사하고 길이 1,920을 요청한다. `gstbuffer.c` 1707행이 기록한 한도는 0이다. 플러그인 446행에서 길이 0을 기록했고 코어 4498행에서는 `returned ok`가 나왔다. 이 값만으로 버퍼 상태를 판단하면 실패를 놓친다.
