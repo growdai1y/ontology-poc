@@ -1,6 +1,6 @@
 """Replay the observed sequence, including the recorded fix, in a new sandbox."""
 
-import os, signal, subprocess, sys, time
+import os, subprocess, sys, time
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -51,8 +51,13 @@ def play():
             )
         finally:
             if worker.poll() is None:
-                worker.send_signal(signal.SIGINT)
-                worker.wait(timeout=8)
+                worker.terminate()
+                try:
+                    worker.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    worker.kill()
+                    worker.wait()
+                    raise
 
 
 if __name__ == "__main__":

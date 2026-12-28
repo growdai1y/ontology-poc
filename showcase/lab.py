@@ -1,6 +1,6 @@
 """Standalone live replay driver. Requires the unmodified TVKB repository and public sources."""
 
-import json, time, sys, os, subprocess, shutil, copy, threading, contextlib, hashlib
+import json, time, sys, os, subprocess, shutil, copy, threading, contextlib, hashlib, signal
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from pathlib import Path
@@ -171,6 +171,8 @@ def launch():
         counts=count,
         public_sha256=hashlib.sha256((SRC / TP / "audiotp/src/gstaudiotp.c").read_bytes()).hexdigest(),
     )
+    # A background shell can inherit an ignored SIGINT. Always close on parent termination.
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     print("PoC server ready", count, flush=True)
     try:
         port.serve_forever()
