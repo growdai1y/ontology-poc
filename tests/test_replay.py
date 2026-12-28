@@ -201,3 +201,23 @@ class ArchivedReplayTests(unittest.TestCase):
         workspace.grant("me", current["id"], current["version"])
         self.assertEqual(state(workspace, "qa", scope="team")["total"], 0)
         self.assertEqual(state(workspace)["total"], 1)
+
+
+class RecalculationTests(unittest.TestCase):
+    def test_offline_recalculation_and_report(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from tools.replay.repeat import repeat
+        from tools.replay.report import report
+
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            folder = Path(temp) / "generated"
+            page = Path(temp) / "review.html"
+            repeat(folder)
+            report(folder, page)
+            self.assertIn("E22487", page.read_text())
+            self.assertIn("E3265", page.read_text())
+            with (folder / "02" / "INPUT.json").open("ab") as stream:
+                stream.write(b" ")
+            with self.assertRaises(ValueError):
+                report(folder, page)
