@@ -1,5 +1,13 @@
 # 1,000만 줄 TV 소프트웨어에서 개발 경험을 조직 지식으로 바꾸는 방법
 
+## 영상도 자막도 HTTP 200인데 첫 화면이 안 나온다
+
+**같은 HLS 영상에서 자막 파일 끝 한 바이트만 바꾸면 어떻게 될까?** 실제 Linux 재생에서 `WEBVTT`는 영상 출력 0개와 오류, LF를 붙이면 48개와 정상 종료, 같은 길이로 X를 붙이면 다시 0개와 오류였다. 재생기 오류에는 어떤 트랙이 실패했는지 적혀 있지 않았다.
+
+[수정 전 조사와 실제 결과](docs/18-hls-subtitle.md) · [규칙 적용 전후 화면](docs/vtt-investigation.png) · [검증 표](docs/vtt-validation.png) · [추론 규칙](examples/vtt-rules.json)
+
+공개 Tizen 10.1의 HLS 확장 패치 0012를 근거로 재구성했다. 별도 호스트 재생 실험과 복원한 함수의 패치 전후 시험을 구분한다. 입력 준비 후 `bash showcase/vtt_run.sh ../tizen-input ../hls-lab`으로 실행하고 `../hls-lab/result/index.html`에서 검증 결과를 펼친다.
+
 ## 수정 전 버전에서 이슈의 실마리를 찾는다
 
 **GStreamer #4458에서 WebRTC 응답에 두 번째 형식이 빠지면 `gstwebrtcbin.c:4782` 직전의 형식 수부터 잰다.** 같은 두 형식을 구버전 SDP API에 한 번에 전달하자 첫 번째만 남았다. 입력 순서를 뒤집으면 남는 형식도 바뀌었다. 하나씩 호출한 대조에서는 두 형식이 모두 남았다.

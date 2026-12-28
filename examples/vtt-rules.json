@@ -1,0 +1,26 @@
+[
+  {
+    "id":"trace",
+    "when":[["?run","detected","video/mpegts"],["?run","has-track","?t"],["?t","pending-then-drained","true"],["?run","bus-error","type-not-found"]],
+    "then":["?run","inspect-first","?t"],
+    "explain":"한 실행에서 영상 형식이 잡힌 뒤 보류 중이던 다른 트랙이 다시 검사되고 형식 오류가 나면 그 트랙을 먼저 확인한다. 로그 순서만으로 원인을 확정하지 않는다."
+  },
+  {
+    "id":"pending",
+    "when":[["?probe","first-return","ok"],["?probe","retained","?sample"],["?probe","drained","?sample"],["?probe","final-return","not-negotiated"],["?probe","posted","type-not-found"]],
+    "then":["?probe","failure-phase","drain"],
+    "explain":"같은 샘플을 보류했다가 다시 검사해 오류를 보냈다면 첫 OK는 처리 완료의 근거가 되지 않는다."
+  },
+  {
+    "id":"boundary",
+    "when":[["?probe","failure-phase","drain"],["?probe","drained","?sample"],["?probe","detector","?d"],["?d","requires-after-prefix","?bytes"],["?sample","short-by-one","?bytes"],["?d","allows","LF"]],
+    "then":["?sample","trial","append-LF"],
+    "explain":"헤더 뒤 한 바이트가 부족하고 검출기가 LF를 허용할 때만 LF 추가를 제안한다. 같은 길이의 허용되지 않는 문자로 대조한다."
+  },
+  {
+    "id":"transfer",
+    "when":[["?run","inspect-first","?track"],["?track","contains","?sample"],["?sample","trial","append-LF"]],
+    "then":["?run","next-test","subtitle-only-LF"],
+    "explain":"두 환경의 입력 바이트가 일치할 때만 실험을 옮긴다. 실행 성공이나 원인 판정은 옮기지 않는다."
+  }
+]

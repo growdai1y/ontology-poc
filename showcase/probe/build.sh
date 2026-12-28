@@ -3,8 +3,14 @@
 # No system installs. When development headers are absent, reuse the installed
 # Debian 13 amd64 runtime and extract matching verified development files here.
 set -eu
-src=$(cd "${1:-/workspace/tizen-input/gst-plugins-tizen/audiotp/src}" && pwd)
+headers_only=0
+if [ "${1:-}" = "--headers-only" ]; then
+    headers_only=1
+else
+    src=$(cd "${1:-/workspace/tizen-input/gst-plugins-tizen/audiotp/src}" && pwd)
+fi
 cd "$(dirname "$0")"
+if [ "$headers_only" = 0 ]; then
 (
     cd "$src"
     sha256sum --check - <<'HASHES'
@@ -12,6 +18,7 @@ cd "$(dirname "$0")"
 cbf0113290fdebd9092bd2921e10be64e70608e06bb523815be75bd9d1d3f99d  gstaudiotp.h
 HASHES
 ) >&2
+fi
 
 extract_headers() {
     file=${1##*/}
@@ -47,6 +54,7 @@ else
         -l:libgstcheck-1.0.so.0 -l:libgstaudio-1.0.so.0 -l:libgstreamer-1.0.so.0 \
         -l:libgobject-2.0.so.0 -l:libglib-2.0.so.0
 fi
+if [ "$headers_only" = 1 ]; then exit 0; fi
 cc -std=c11 -O1 -Wall -DPACKAGE='"gst-plugins-tizen"' -DVERSION='"1.24.11"' \
     -I"$src" probe.c "$src/gstaudiotp.c" -o probe.new "$@"
 mv probe.new probe
