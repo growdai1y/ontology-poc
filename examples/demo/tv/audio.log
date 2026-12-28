@@ -1,0 +1,3 @@
+scenario=sim build=LAB-SIM run=A41-run timestamp=100ms event=route request=sw7 previous=earc output=speaker policy=allow mute=false issue=ISSUE-A41
+scenario=sim build=LAB-SIM run=A41-run timestamp=121ms event=selected request=sw7 plugin=demo_audio_bridge output=speaker issue=ISSUE-A41
+scenario=sim build=LAB-SIM run=A41-run timestamp=1241ms event=dropped request=sw7 stream=ko pts=61148ms caps=iec61937 expected=pcm accepted=false consumed=0 related=ROUTE-A41

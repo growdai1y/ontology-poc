@@ -1,0 +1,9 @@
+{
+  "kind": "note",
+  "title": "동일한 전환 경고가 남은 별도 모의 시험",
+  "build": "LAB-OLD",
+  "run": "A41-run",
+  "issue": "ISSUE-X17",
+  "body": "구형 모의 이미지의 유선 헤드폰 시험에서도 output.c에 format pending 경고가 남았다. 정책에 따라 사용자가 음소거한 상태였다. 실행 이름이 재사용됐다.",
+  "counterexample": "실행 이름, 파일명과 경고 문구가 같아도 이미지와 대상 장치가 다르다."
+}

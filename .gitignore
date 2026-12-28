@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.tvkb*/
+*.sqlite*
+*.db
+.env
+.venv/
+local/
+
+.ruff_cache/
+*.src.rpm

@@ -1,0 +1,2 @@
+scenario=sim build=LAB-SIM run=B62-run timestamp=35983ms event=received request=cue8 plugin=demo_caption_overlay received=36000ms phase=running_time clock=media issue=ISSUE-B62
+scenario=sim build=LAB-SIM run=B62-run timestamp=35984ms event=queue request=cue8 destination=overlay target=42000ms clock=media related=DRAW-B62

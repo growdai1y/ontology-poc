@@ -1,0 +1,3 @@
+scenario=sim build=LAB-SIM run=A41-run timestamp=0ms event=playing session=main stream=ko caps=iec61937 route=earc
+scenario=sim build=LAB-SIM run=A41-run timestamp=132ms event=buffer request=sw7 caps=iec61937 stream=ko pts=60040ms issue=ISSUE-A41
+scenario=sim build=LAB-SIM run=A41-run timestamp=1240ms event=buffer request=sw7 caps=iec61937 stream=ko pts=61148ms related=CAPS-A41

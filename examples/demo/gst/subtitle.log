@@ -1,0 +1,3 @@
+scenario=sim build=LAB-SIM run=B62-run timestamp=35970ms event=segment stream=ko-text start=0ms base=36000ms rate=1 issue=ISSUE-B62
+scenario=sim build=LAB-SIM run=B62-run timestamp=35980ms event=buffer stream=ko-text request=cue8 pts=0ms output=36000ms clock=media related=TEXT-B62
+scenario=sim build=LAB-SIM run=B62-run timestamp=35981ms event=buffer stream=video request=frame8 pts=0ms output=36000ms clock=media issue=ISSUE-B62

@@ -1,0 +1,211 @@
+{
+  "mode": "demo",
+  "inventory": "inventory.json",
+  "packages": [
+    {
+      "name": "gstreamer",
+      "label": "GStreamer",
+      "version": "sim.8",
+      "status": "가상 재생기 · 합성 입력",
+      "sources": [
+        {
+          "id": "sim-gst",
+          "owner": "me",
+          "root": "gst",
+          "include": [
+            "playback.c",
+            "image.json",
+            "audio.log",
+            "subtitle.log",
+            "review.jsonl",
+            "tests.tap"
+          ],
+          "max_code_lines": 40
+        }
+      ]
+    },
+    {
+      "name": "gst-plugins-tizen",
+      "label": "TV Extension (모의)",
+      "version": "sim.19",
+      "status": "가상 TV 확장 · 공개 패키지와 동일성 미확인",
+      "sources": [
+        {
+          "id": "sim-tv",
+          "owner": "me",
+          "root": "tv",
+          "include": [
+            "output.c",
+            "feature.md",
+            "spec.md",
+            "issues.jsonl",
+            "changes.jsonl",
+            "audio.log",
+            "subtitle.log",
+            "counterexample.json",
+            "device.ini"
+          ],
+          "max_code_lines": 40
+        }
+      ]
+    }
+  ],
+  "suggestions": [
+    "사운드바를 끄면 TV 스피커만 무음입니다. 어디를 먼저 볼까요?",
+    "HLS 광고가 끝나면 자막이 6초 늦습니다. 첫 실험은?"
+  ],
+  "rules": [
+    {
+      "terms": [
+        "사운드바",
+        "무음",
+        "eARC",
+        "earc",
+        "스피커",
+        "오디오 전환",
+        "ISSUE-A41"
+      ],
+      "require": [
+        "SPEC-A41",
+        "ISSUE-A41",
+        "RULE-A41",
+        "REPORT-A41",
+        "CAPS-A41",
+        "ROUTE-A41"
+      ],
+      "decision": "내장 스피커 선택 직후 PCM 재협상이 끝나는 시점과 첫 버퍼가 도착하는 시점을 비교한다.",
+      "reason": "모의 실행에서 출력 전환 확인 뒤에도 압축 오디오가 내려왔다. 스피커는 PCM을 요구한다. 순간적인 형식 불일치만으로 무음이 계속되는 원인을 확정할 수 없다.",
+      "steps": [
+        "같은 이미지·음원·전환 위치·볼륨으로 사운드바 전원을 끈다. 정책 허용과 실제 내장 스피커 선택부터 확인한다.",
+        "시험용 전환기에서 출력 선택 직후 재협상 요청을 한 번 더 보내는 조건만 바꾼다. 요청 번호별로 CAPS, 첫 PCM 버퍼, 확장 수락 여부와 스피커 소비량을 맞춘다.",
+        "추가 요청에서만 PCM과 소리가 돌아오면 재협상 요청의 발행·전달 시점을 조사한다. 두 조건 모두 PCM인데 무음이면 확장 입력에서 장치 소비까지 추적한다. 둘 다 압축 형식이면 디코더 선택과 지원 형식부터 확인한다."
+      ],
+      "cautions": [
+        "사용자 음소거·출력 정책 차단이 있거나 실제 경로가 다르면 재협상 실험을 보류한다.",
+        "모의 기록이다. 출력 전환 응답과 장치 소비는 다른 관측이다. 증상이 사라져도 특정 패키지 결함으로 단정하지 않는다."
+      ],
+      "criteria": {
+        "SPEC-A41": {
+          "kind": "spec",
+          "path": "sim-tv/spec.md",
+          "build": "LAB-SIM",
+          "expected": "선택 후 1초 안에 PCM 입력과 장치 소비가 재개된다. 내장 스피커는 압축 데이터를 직접 받지 않는다.",
+          "condition": "자동 전환 허용, 음소거 해제, 내장 스피커 선택",
+          "exception": "사용자 음소거 또는 정책상 출력 금지 상태는 유지한다."
+        },
+        "ISSUE-A41": {
+          "kind": "issue",
+          "path": "sim-tv/issues.jsonl",
+          "build": "LAB-SIM",
+          "run": "A41-run"
+        },
+        "RULE-A41": {
+          "kind": "spec",
+          "path": "sim-tv/spec.md",
+          "build": "LAB-SIM",
+          "expected": "선택 후 1초 안에 PCM 입력과 장치 소비가 재개된다. 내장 스피커는 압축 데이터를 직접 받지 않는다.",
+          "condition": "자동 전환 허용, 음소거 해제, 내장 스피커 선택",
+          "exception": "사용자 음소거 또는 정책상 출력 금지 상태는 유지한다."
+        },
+        "REPORT-A41": {
+          "kind": "issue",
+          "path": "sim-tv/issues.jsonl",
+          "build": "LAB-SIM",
+          "run": "A41-run"
+        },
+        "CAPS-A41": {
+          "kind": "log",
+          "path": "sim-gst/audio.log",
+          "build": "LAB-SIM",
+          "run": "A41-run",
+          "request": "sw7",
+          "caps": "iec61937"
+        },
+        "ROUTE-A41": {
+          "kind": "log",
+          "path": "sim-tv/audio.log",
+          "build": "LAB-SIM",
+          "run": "A41-run",
+          "request": "sw7",
+          "accepted": "false",
+          "consumed": "0",
+          "expected": "pcm"
+        }
+      }
+    },
+    {
+      "terms": [
+        "자막",
+        "광고",
+        "오버레이",
+        "ISSUE-B62"
+      ],
+      "require": [
+        "SPEC-B62",
+        "ISSUE-B62",
+        "RULE-B62",
+        "REPORT-B62",
+        "TEXT-B62",
+        "DRAW-B62"
+      ],
+      "decision": "광고가 끝난 뒤 첫 자막의 예약 시각에서 광고 길이를 다시 더하는지 확인한다.",
+      "reason": "모의 기록에서 영상과 자막의 변환된 재생 시각은 모두 36초다. TV 자막 표시 예약은 42초다. 화면에 실제로 나타난 시각과 보정이 필요한 입력 종류를 추가로 확인해야 한다.",
+      "steps": [
+        "같은 매니페스트·광고·자막·플레이어·표시 장치를 고정한다. 첫 자막과 대응 영상의 PTS, SEGMENT 시작·기준 시각, 변환된 재생 시각을 같은 시계로 기록한다.",
+        "시험용 확장에서 이미 변환된 자막의 광고 시간 보정만 끈다. 같은 자막 ID의 예약 시각과 실제 합성 완료 시각을 대조한다.",
+        "예약과 표시가 함께 맞으면 중복 보정 조건을 점검한다. 예약만 맞으면 표시 대기열을, 변환 전부터 차이가 있으면 원본 타임스탬프와 세그먼트 매핑을 조사한다."
+      ],
+      "cautions": [
+        "시계 기준이나 자막 ID가 다르면 비교를 보류한다. 원시 PTS를 받는 입력의 보정까지 끄지 않는다.",
+        "모의 기록이다. 광고 길이와 지연량의 일치만으로 원인을 확정하지 않는다."
+      ],
+      "criteria": {
+        "SPEC-B62": {
+          "kind": "spec",
+          "path": "sim-tv/spec.md",
+          "build": "LAB-SIM",
+          "expected": "표시 차이 100ms 이내. 변환된 재생 시각으로 넘어온 자막을 추가 보정하지 않는다.",
+          "condition": "1배속, 본편의 첫 자막과 대응 영상을 같은 시계로 측정",
+          "exception": "원시 PTS만 받은 자막은 해당 세그먼트의 시간축으로 변환한다."
+        },
+        "ISSUE-B62": {
+          "kind": "issue",
+          "path": "sim-tv/issues.jsonl",
+          "build": "LAB-SIM",
+          "run": "B62-run"
+        },
+        "RULE-B62": {
+          "kind": "spec",
+          "path": "sim-tv/spec.md",
+          "build": "LAB-SIM",
+          "expected": "표시 차이 100ms 이내. 변환된 재생 시각으로 넘어온 자막을 추가 보정하지 않는다.",
+          "condition": "1배속, 본편의 첫 자막과 대응 영상을 같은 시계로 측정",
+          "exception": "원시 PTS만 받은 자막은 해당 세그먼트의 시간축으로 변환한다."
+        },
+        "REPORT-B62": {
+          "kind": "issue",
+          "path": "sim-tv/issues.jsonl",
+          "build": "LAB-SIM",
+          "run": "B62-run"
+        },
+        "TEXT-B62": {
+          "kind": "log",
+          "path": "sim-gst/subtitle.log",
+          "build": "LAB-SIM",
+          "run": "B62-run",
+          "request": "cue8",
+          "output": "36000ms"
+        },
+        "DRAW-B62": {
+          "kind": "log",
+          "path": "sim-tv/subtitle.log",
+          "build": "LAB-SIM",
+          "run": "B62-run",
+          "request": "cue8",
+          "target": "42000ms"
+        }
+      }
+    }
+  ],
+  "start": "사운드바를 끄면 TV 스피커만 무음입니다. 어디를 먼저 볼까요?"
+}

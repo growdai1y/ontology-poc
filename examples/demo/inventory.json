@@ -1,0 +1,11 @@
+{
+  "description": "모의 이미지 LAB-SIM. 모든 이름과 버전, 의존성은 시연 전용이다.",
+  "packages": [
+    {"name":"demo-tv-shell","version":"sim.3","depends":["demo-player","demo-policy"]},
+    {"name":"demo-player","version":"sim.6","depends":["gstreamer","gst-plugins-tizen"]},
+    {"name":"gstreamer","version":"sim.8","depends":[]},
+    {"name":"gst-plugins-tizen","version":"sim.19","depends":["gstreamer","demo-policy","demo-output"]},
+    {"name":"demo-policy","version":"sim.4","depends":[]},
+    {"name":"demo-output","version":"sim.5","depends":[]}
+  ]
+}

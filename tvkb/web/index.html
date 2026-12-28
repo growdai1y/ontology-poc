@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>TV Knowledge · 개발 지식</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="emblem" viewBox="0 0 32 32">
+      <path d="M2 8 16 1l14 7-14 7z" fill="#65e3c4"/>
+      <path d="M2 13l14 7 14-7v5l-14 7-14-7z" fill="#43b4ae"/>
+      <path d="m2 21 14 7 14-7v4l-14 7-14-7z" fill="#95b7ff"/>
+    </symbol>
+  </svg>
+  <section id="gate" hidden>
+    <form id="login" class="login">
+      <svg class="logo" aria-hidden="true"><use href="#emblem"/></svg>
+      <h1>TV Knowledge</h1>
+      <p>서버를 실행한 터미널에서 <code>#token=</code> 뒤의 값을 복사해 입력하세요. 토큰은 현재 탭에서만 사용합니다.</p>
+      <label>접속 토큰<input id="token" type="password" autocomplete="off" required spellcheck="false"></label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="primary" type="submit">작업 공간 열기</button>
+    </form>
+  </section>
+  <div id="workspace" hidden>
+    <button id="overlay" aria-label="메뉴 닫기" hidden></button>
+    <aside id="sidebar" aria-label="작업 공간">
+      <div class="brand"><svg class="logo" aria-hidden="true"><use href="#emblem"/></svg>TV Knowledge</div>
+      <div class="profile"><span id="mode"></span><span id="team"></span></div>
+      <nav>
+        <h2>작업 공간</h2>
+        <button id="personal" data-icon="library">개인 지식</button>
+        <button id="team-view" data-icon="people">팀 지식</button>
+        <button id="status" data-icon="pulse">수집 현황</button>
+        <div id="package-nav">
+          <h2>패키지</h2>
+          <div id="packages"></div>
+        </div>
+      </nav>
+      <div class="aside-bottom">
+        <button id="help-button" data-icon="help">사용 안내</button>
+        <div class="account">
+          <span id="avatar"></span><span id="user"></span>
+          <button id="logout" class="icon-btn" data-icon="out" title="접속 종료" aria-label="접속 종료"></button>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="toolbar">
+        <button id="menu" data-icon="menu" class="icon-btn" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false"></button>
+        <div class="search">
+          <form id="search" role="search">
+            <span data-icon="search"></span>
+            <input id="q" type="search" placeholder="증상, 함수명, 이슈 번호로 검색" maxlength="240" aria-label="지식 검색" autocomplete="off" spellcheck="false">
+            <button id="clear" type="button" class="icon-btn" data-icon="close" aria-label="검색어 삭제" hidden></button>
+            <kbd>/</kbd>
+            <button class="submit" type="submit">검색</button>
+          </form>
+          <div class="suggest" id="suggest" hidden>
+            <span>검색 예시</span>
+          </div>
+        </div>
+        <button id="scan" class="secondary" data-icon="sync" title="변경분 수집"><span>변경분 수집</span></button>
+        <button id="add" class="primary" data-icon="plus" title="활동 기록"><span>활동 기록</span></button>
+      </header>
+      <section id="error-panel" class="error-panel" role="alert" hidden>
+        <span id="page-error"></span><button class="secondary" id="retry">다시 연결</button>
+      </section>
+      <section id="explore">
+        <section class="catalog" aria-labelledby="scope-title">
+          <div class="catalog-top">
+            <div class="line">
+              <h1 id="scope-title"></h1>
+              <span id="total" aria-live="polite"></span>
+              <div class="select-wrap"><select id="kind" aria-label="기록 유형 필터"></select></div>
+            </div>
+            <div id="filter-info"></div>
+          </div>
+          <div id="results" tabindex="-1" aria-label="검색 결과"></div>
+          <footer class="pagination">
+            <span id="page-info"></span>
+            <button id="prev" class="icon-btn" data-icon="left" aria-label="이전 페이지"></button>
+            <button id="next" class="icon-btn" data-icon="right" aria-label="다음 페이지"></button>
+          </footer>
+        </section>
+        <article id="detail" tabindex="-1" aria-label="선택한 지식"></article>
+      </section>
+      <section id="coverage" hidden></section>
+    </main>
+  </div>
+  <dialog id="edit">
+    <form id="editor" autocomplete="off">
+      <header><h2 id="editor-heading"></h2><button type="button" class="icon-btn dismiss" data-icon="close" aria-label="닫기"></button></header>
+      <div class="dialog-body">
+        <div id="add-fields">
+          <div class="pair">
+            <label>패키지<select id="new-package"></select></label>
+            <label>활동 유형<select id="new-kind"></select></label>
+          </div>
+          <label>제목<input id="new-title" maxlength="140" placeholder="확인하거나 변경한 동작"></label>
+          <label>업무 기록<textarea id="new-body" maxlength="720" rows="6" placeholder="관측한 사실, 선택한 조치와 이유, 다시 확인할 조건을 적으세요."></textarea></label>
+          <div class="pair">
+            <label>빌드 ID<input id="new-build" maxlength="80" placeholder="선택"></label>
+            <label>실행 ID<input id="new-run" maxlength="80" placeholder="선택"></label>
+          </div>
+          <label>참조 ID<input id="new-refs" maxlength="980" placeholder="이슈·기능 ID를 쉼표로 구분 (최대 12개)"></label>
+          <p class="hint">개인 지식에 기록합니다. 인증 정보, 고객 정보와 원본 로그 전문은 넣지 마세요.</p>
+        </div>
+        <div id="share-fields">
+          <p id="target"></p>
+          <label id="statement-field">팀에 공개할 문구<textarea id="statement" rows="7" maxlength="500" placeholder="다른 개발자가 다시 쓸 절차와 적용 조건을 500자 이내로 적으세요."></textarea></label>
+          <p id="share-help" class="hint"></p>
+        </div>
+        <p class="error" id="edit-error" role="alert"></p>
+      </div>
+      <footer><button type="button" class="secondary dismiss">취소</button><button id="save" class="primary" type="submit">저장</button></footer>
+    </form>
+  </dialog>
+  <dialog id="guide">
+    <header><h2>사용 안내</h2><button class="icon-btn dismiss" data-icon="close" aria-label="닫기"></button></header>
+    <div class="dialog-body">
+      <h3>기록 탐색</h3>
+      <p>패키지와 기록 유형으로 범위를 좁히세요. <kbd>/</kbd>로 검색창으로 이동하고, 검색어를 입력한 뒤 Enter를 누릅니다. 연결된 기록은 같은 근거를 참조할 수 있어요. 연결만으로 원인을 단정할 수 없습니다.</p>
+      <h3>기록과 공유</h3>
+      <p>개인 지식에서 활동을 추가하거나 변경분을 수집하세요. 팀에는 패키지, 승인 시각과 승인 문구가 표시됩니다. 같은 #주제와 조건을 명시하면 관측과 다음 조사를 묶습니다. 이미 공유한 기록은 개인 지식의 상세 보기에서 철회할 수 있습니다.</p>
+      <h3>분석 범위</h3>
+      <p>전체 패키지 목록과 선택한 패키지의 선별 분석 결과를 구분합니다. 수집 현황에서 읽은 범위와 제외된 자료를 확인하세요. 시연 자료와 공개 소스는 TV 제품의 실행 근거가 아닙니다.</p>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>브라우저에서 JavaScript를 켜 주세요.</noscript>
+</body>
+</html>

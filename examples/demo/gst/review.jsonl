@@ -1,0 +1,2 @@
+{"kind":"review","change":"CHG-A14","issue":"ISSUE-A41","build":"LAB-SIM","title":"출력 선택과 형식 확정 사이를 계측할 것","body":"모의 사후 검토. 전환 응답을 받았어도 demo_set_caps가 불리지 않을 수 있다. 새 출력 요청 번호와 디코더 선택, 첫 PCM 버퍼의 순서를 함께 남길 것.","observed_at":"2026-03-04T12:00:00Z"}
+{"kind":"review","change":"CHG-B15","issue":"ISSUE-B62","build":"LAB-SIM","title":"자막 예약에 전달하는 시간 단위를 분리할 것","body":"모의 사후 검토. demo_segment_render에서 이미 변환한 시각과 방송용 원시 PTS가 같은 함수로 전달된다. 입력 종류가 다른 두 회귀 시험이 필요하다.","observed_at":"2026-03-04T12:30:00Z"}

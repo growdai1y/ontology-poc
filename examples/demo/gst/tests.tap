@@ -1,0 +1,4 @@
+ok 1 - 모의 시험 TEST-A11 사운드바 없이 시작하면 PCM 첫 소비까지 220ms build=LAB-SIM run=audio-ctrl issue=ISSUE-A41
+not ok 2 - 모의 시험 TEST-A12 재생 중 출력 변경 후 1초 내 소비 없음 build=LAB-SIM run=A41-run issue=ISSUE-A41
+ok 3 - 모의 시험 TEST-B21 광고 없는 본편의 자막과 영상 예약 차이 0ms build=LAB-SIM run=text-ctrl issue=ISSUE-B62
+not ok 4 - 모의 시험 TEST-B22 광고 뒤 첫 자막 예약 차이 6000ms, 화면 표시 미측정 build=LAB-SIM run=B62-run issue=ISSUE-B62

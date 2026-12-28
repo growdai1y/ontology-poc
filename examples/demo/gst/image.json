@@ -1,0 +1,7 @@
+{
+  "kind": "build",
+  "title": "모의 TV 이미지의 미디어 구성",
+  "build": "LAB-SIM",
+  "profile": "simulation",
+  "body": "가상 빌드에 GStreamer sim.8과 TV Extension sim.19의 demo_audio_bridge, demo_caption_overlay를 포함했다. 실제 Tizen의 빌드나 공개 플러그인 대응 정보는 없다."
+}
