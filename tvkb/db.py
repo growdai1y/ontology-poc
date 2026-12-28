@@ -226,6 +226,7 @@ class Workspace:
                 "changed": 0,
                 "removed": 0,
                 "skipped": 0,
+                "over_limit": 0,
                 "errors": 0,
                 "bytes": 0,
                 "code_lines": 0,
@@ -238,13 +239,13 @@ class Workspace:
                 for pkg, source in sources(self.home, cfg):
                     owner = source["owner"]
                     meter = owner_stats.setdefault(
-                        owner, {"skipped": 0, "bytes": 0, "code_lines": 0, "errors": 0}
+                        owner, {"skipped": 0, "over_limit": 0, "bytes": 0, "code_lines": 0, "errors": 0}
                     )
                     fp = digest(
                         VERSION, source, pkg["name"], pkg.get("version", ""), cfg.get("team", "")
                     )
                     try:
-                        for src in list_sources(pkg, source, meter):
+                        for src in list_sources(pkg, source, meter, previous=old):
                             key = src.key
                             prev = old.get(key)
                             seen.add(key)
@@ -312,11 +313,14 @@ class Workspace:
                     )
                 setval(db, "config", cfg_digest)
                 for owner, meter in owner_stats.items():
-                    for name in ("skipped", "bytes", "code_lines", "errors"):
+                    for name in ("skipped", "over_limit", "bytes", "code_lines", "errors"):
                         counts[name] += meter[name]
-                    if get(db, "health:" + owner) != str((meter["errors"], meter["skipped"])):
+                    health = (meter["errors"], meter["skipped"])
+                    if meter["over_limit"]:
+                        health += (digest(meter["file_limits"]),)
+                    if get(db, "health:" + owner) != str(health):
                         dirty = True
-                    setval(db, "health:" + owner, (meter["errors"], meter["skipped"]))
+                    setval(db, "health:" + owner, health)
                     setval(db, "stats:" + owner, json.dumps(meter))
                 if dirty:
                     reconcile(db)

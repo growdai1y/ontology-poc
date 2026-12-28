@@ -310,6 +310,36 @@ def _json_items(text, suffix):
         pos, row = end, last
 
 
+_DRAFT_PARTS = ("share_observation", "share_next", "share_counterexample")
+
+
+def _draft_fields(obj):
+    """Only explicit JSON fields can seed an editable, private draft.
+
+    Never infer text from excerpts or drop a malformed caveat from a draft.
+    """
+    topic = obj.get("share_topic")
+    if not isinstance(topic, str) or not re.fullmatch(r"[A-Za-z0-9가-힣_-]{2,50}", topic):
+        return {}
+    selected = {"share_topic": topic}
+    if not any(key in obj for key in _DRAFT_PARTS):
+        return {}
+    for key in ("share_condition", *_DRAFT_PARTS):
+        if key != "share_condition" and key not in obj:
+            continue
+        value = obj.get(key)
+        if (
+            not isinstance(value, str)
+            or not 0 < len(value) <= 140
+            or not _clean(value)
+            or re.search(r"[|#@/\\=\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2066-\u2069]", value)
+            or "PRIVATE KEY" in value
+        ):
+            return {}
+        selected[key] = value.strip()
+    return selected
+
+
 def _activities(text, suffix):
     out = []
     try:
@@ -347,6 +377,7 @@ def _activities(text, suffix):
                 continue
             title = title or facts.get("event") or body.split("\n")[0] or facts.get("id") or "활동 기록"
             body = body or " ".join(f"{k}={v}" for k, v in facts.items()) or title
+            facts.update(_draft_fields(obj))
             out.append(
                 _card(
                     kind,

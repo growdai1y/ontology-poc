@@ -1,0 +1,90 @@
+{
+  "synthetic": true,
+  "package": "power-manager",
+  "stem": "wakeguard",
+  "symbol": "wakeguard_release",
+  "code": "int wakeguard_release(unsigned current, unsigned incoming)\n{\n    return 1;\n}\n",
+  "topic": "#wakeguard",
+  "question": "예약을 다시 만들면 간헐적으로 안 깨어난다. 타이머 교체가 필요할까?",
+  "history": [
+    {
+      "kind": "feature",
+      "feature": "FEAT-1",
+      "title": "예약 깨우기",
+      "body": "새 예약을 이전 예약의 취소 요청으로 지울 수 없다"
+    },
+    {
+      "kind": "spec",
+      "feature": "FEAT-1",
+      "spec": "REQ-1",
+      "body": "새 예약을 이전 예약의 취소 요청으로 지울 수 없다"
+    },
+    {
+      "kind": "issue",
+      "issue": "OLD-1",
+      "spec": "REQ-1",
+      "body": "절전 진입 시 알람 유실"
+    },
+    {
+      "kind": "log",
+      "issue": "OLD-1",
+      "build": "sim.0",
+      "run": "R0",
+      "body": "절전 진입 시 알람 유실"
+    },
+    {
+      "kind": "change",
+      "issue": "OLD-1",
+      "change": "FIX-1",
+      "symbol": "wakeguard_release",
+      "body": "절전 전에 예약을 영속화한다"
+    },
+    {
+      "kind": "test",
+      "issue": "OLD-1",
+      "change": "FIX-1",
+      "test": "REG-1",
+      "result": "PASS",
+      "body": "절전 전에 예약을 영속화한다 적용 후 기존 재현 절차에서 통과"
+    },
+    {
+      "kind": "decision",
+      "issue": "OLD-1",
+      "change": "FIX-1",
+      "test": "REG-1",
+      "body": "기존 사례 종결",
+      "next": "기존 조치 검증 후 취소 응답의 예약 ID 검사 여부를 별도로 점검한다",
+      "reason": "절전 전에 예약을 영속화한다 조치는 기존 재현 조건에서만 확인"
+    }
+  ],
+  "incident": {
+    "kind": "log",
+    "issue": "NEW-2",
+    "build": "sim.1",
+    "run": "R1",
+    "symbol": "wakeguard_release",
+    "condition": "동일 시각에 예약 취소 후 재등록",
+    "body": "이전 취소 응답이 새 예약을 지웠다"
+  },
+  "trial": {
+    "kind": "change",
+    "issue": "NEW-2",
+    "change": "TRY-2",
+    "symbol": "wakeguard_release",
+    "body": "취소 응답의 예약 ID 검사 추가 (시험용)"
+  },
+  "experiment": {
+    "kind": "test",
+    "issue": "NEW-2",
+    "change": "TRY-2",
+    "test": "REG-2",
+    "build": "sim.1",
+    "run": "R2",
+    "condition": "동일 시각에 예약 취소 후 재등록",
+    "variable": "취소 응답의 예약 ID 검사",
+    "body": "검사 전 예약 소실, 검사 후 예약 시각에 깨어남",
+    "result": "검사 전 예약 소실, 검사 후 예약 시각에 깨어남",
+    "next": "시각과 요청 순서를 고정하고 예약 ID 검사만 바꿔 남은 알람과 깨우기 이벤트를 비교한다"
+  },
+  "correction": "취소와 재등록 로그의 시간 기준이 달라 실제 선후 관계 미확인"
+}

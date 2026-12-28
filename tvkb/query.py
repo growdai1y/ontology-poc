@@ -6,7 +6,7 @@ from collections import defaultdict
 
 from .collect import clean, digest
 from .db import get, links, topics
-from .runtime import SELECTOR, refine
+from .runtime import SELECTOR, context_conflict, refine
 from .synthesis import combine
 
 
@@ -125,24 +125,31 @@ def _recommend(rule, refs, items, q):
         missing = [x for x in rule["require"] if not refs.get(x)]
         if missing:
             return {
+                "blocked": True,
                 "decision": "필수 근거가 없어 기존 제안을 보류합니다.",
                 "reason": "선택한 범위에서 확인되지 않은 참조 · " + ", ".join(missing),
                 "steps": ["패키지와 유형 필터, 수집 오류, 적용 버전과 변경 취소 여부를 확인하세요."],
                 "cautions": ["같은 파일명이나 문구로 누락된 근거를 대체할 수 없습니다."],
                 "sources": [],
             }
-        selected = [refs[x][0] for x in rule["require"]]
-        builds = {r["build"] for r in selected if r["build"]}
-        runs = {(r["build"], r["run"]) for r in selected if r["run"]}
-        mixed = any(
-            len({r["facts"][key] for r in selected if r["facts"].get(key)}) > 1
-            for key in ("session", "request", "process", "stream")
-        )
-        if len(builds) > 1 or len(runs) > 1 or mixed or any(not build for build, run in runs):
+        collisions = [key for key in rule["require"] if len(refs[key]) != 1]
+        if collisions:
             return {
-                "decision": "서로 다른 실행의 기록을 분리하세요.",
-                "reason": "필수 근거의 빌드·실행 쌍이 일치하지 않습니다.",
-                "steps": ["한 번의 재현에 고유한 빌드와 실행 ID를 지정하세요."],
+                "blocked": True,
+                "decision": "같은 근거 ID가 여러 기록에 있어 제안을 보류합니다.",
+                "reason": "범위를 좁혀야 하는 참조 · " + ", ".join(collisions),
+                "steps": ["규칙의 criteria로 패키지와 원천을 지정하고 다시 확인하세요."],
+                "cautions": ["최신순만으로 같은 ID의 근거를 선택하지 않습니다."],
+                "sources": [],
+            }
+        selected = [refs[x][0] for x in rule["require"]]
+        conflict = context_conflict(selected)
+        if conflict:
+            return {
+                "blocked": True,
+                "decision": "근거의 적용 범위가 달라 제안을 보류합니다.",
+                "reason": "필수 근거의 " + conflict + " 값이 다르거나 실행을 식별할 수 없습니다.",
+                "steps": ["패키지별 버전과 브랜치, 재현 빌드 및 실행 식별자를 대조하세요."],
                 "cautions": ["동일 실행으로 해석하지 마세요."],
                 "sources": [r["id"] for r in selected],
             }
@@ -275,7 +282,7 @@ def state(w, user="me", q="", package="", kind="", scope="personal", limit=60, o
                         if all(facts.get(k) == v for k, v in match.items()):
                             refs[a].append(card)
             answer = _recommend(rule, refs, items, q) if offset == 0 else None
-            if answer and runtime and answer["sources"]:
+            if answer and runtime and not answer.get("blocked"):
                 records = [
                     _project(r, False)
                     for r in vis.rows(
@@ -283,7 +290,8 @@ def state(w, user="me", q="", package="", kind="", scope="personal", limit=60, o
                         (*base_args, *selectors[0]),
                     )
                 ]
-                answer = refine(runtime, selectors[0], answer, records)
+                evidence = [refs[key][0] for key in rule["require"]]
+                answer = refine(runtime, selectors[0], answer, records, evidence)
             if answer and first:
                 answer["question"] = first
         packages = []
@@ -367,18 +375,9 @@ def _neighbors(db, vis, row, card):
 
 
 def _compatible(a, b):
-    if a["build"] and b["build"] and a["build"] != b["build"]:
+    if context_conflict((a, b)):
         return False
-    if a["run"] and b["run"]:
-        if not a["build"] or not b["build"] or a["run"] != b["run"]:
-            return False
-        for k in ("session", "request", "stream", "process"):
-            v = a["facts"].get(k)
-            if v and b["facts"].get(k) and v != b["facts"][k]:
-                return False
-    return a["package"] == b["package"] or bool(
-        set(a["refs"]) & set(b["refs"]) or a["run"] and b["run"]
-    )
+    return a["package"] == b["package"] or bool(set(a["refs"]) & set(b["refs"]) or a["run"] and b["run"])
 
 
 def item(w, user, rid, scope="personal"):

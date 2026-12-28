@@ -9,3 +9,9 @@ local/
 
 .ruff_cache/
 *.src.rpm
+/showcase/probe/headers/
+/showcase/probe/*.deb*
+/showcase/probe/probe*
+!/showcase/probe/probe.c
+/showcase/tvkb-run-*/
+/showcase/session/

@@ -175,6 +175,8 @@ input,select,textarea {display:block;min-width:0;width:100%;padding:9px 11px;bor
 input:focus,textarea:focus,select:focus {outline:none;box-shadow:0 0 0 3px #2677d119;border-color:#71a0df}
 textarea {resize:vertical;min-height:90px;line-height:1.65}
 #target {margin:0 0 14px;padding:11px 13px;background:#eff4fa;border-radius:7px;font-weight:600}
+#draft-notice {margin:0 0 12px;line-height:1.65}
+#draft-notice strong {color:#135e56;margin-right:5px}
 p.error:not(:empty) {color:#a1223b;font-size:13px;margin-top:13px}
 #toast {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9;background:#152746;color:white;border-radius:9px;padding:12px 18px;font-size:13px;box-shadow:0 5px 28px #0e193930;max-width:96vw;width:max-content}
 @media(max-width:1100px) {

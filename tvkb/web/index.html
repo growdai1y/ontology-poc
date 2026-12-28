@@ -113,7 +113,8 @@
         </div>
         <div id="share-fields">
           <p id="target"></p>
-          <label id="statement-field">팀에 공개할 문구<textarea id="statement" rows="7" maxlength="500" placeholder="다른 개발자가 다시 쓸 절차와 적용 조건을 500자 이내로 적으세요."></textarea></label>
+          <p id="draft-notice" hidden><strong>비공개 초안</strong> 업무 도구가 보낸 공유 후보입니다. 적용 조건과 민감한 내용을 검토한 뒤 수정하거나 취소하세요.</p>
+          <label id="statement-field">팀에 공개할 문구<textarea id="statement" rows="7" maxlength="500" aria-describedby="share-help" spellcheck="false" placeholder="다른 개발자가 다시 쓸 절차와 적용 조건을 500자 이내로 적으세요."></textarea></label>
           <p id="share-help" class="hint"></p>
         </div>
         <p class="error" id="edit-error" role="alert"></p>
@@ -128,6 +129,7 @@
       <p>패키지와 기록 유형으로 범위를 좁히세요. <kbd>/</kbd>로 검색창으로 이동하고, 검색어를 입력한 뒤 Enter를 누릅니다. 연결된 기록은 같은 근거를 참조할 수 있어요. 연결만으로 원인을 단정할 수 없습니다.</p>
       <h3>기록과 공유</h3>
       <p>개인 지식에서 활동을 추가하거나 변경분을 수집하세요. 팀에는 패키지, 승인 시각과 승인 문구가 표시됩니다. 같은 #주제와 조건을 명시하면 관측과 다음 조사를 묶습니다. 이미 공유한 기록은 개인 지식의 상세 보기에서 철회할 수 있습니다.</p>
+      <p>공유 후보가 있는 활동은 ‘팀에 공유’를 열면 비공개 초안이 표시됩니다. 편집한 문구를 ‘문구 승인 및 공유’로 확정해야 팀에 보입니다.</p>
       <h3>분석 범위</h3>
       <p>전체 패키지 목록과 선택한 패키지의 선별 분석 결과를 구분합니다. 수집 현황에서 읽은 범위와 제외된 자료를 확인하세요. 시연 자료와 공개 소스는 TV 제품의 실행 근거가 아닙니다.</p>
     </div>

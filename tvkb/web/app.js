@@ -103,6 +103,7 @@ function remember(v) {
 function closeEditor() {
   $("edit").close();
   $("editor").reset();
+  $("draft-notice").hidden=true;
   for(const id of ["target","edit-error","new-package"]) $(id).replaceChildren();
   formRecord=null;
 }
@@ -558,6 +559,18 @@ $("scan").onclick=async()=>{
   }
 };
 
+// Only the owner's authorized JSON activity can supply the validated fields.
+// Keep this local until the owner explicitly submits the edited statement.
+function privateDraft(facts={}) {
+  if(!facts.share_topic || !facts.share_condition || facts["효력"]) return "";
+  const parts=["#"+facts.share_topic+" 조건="+facts.share_condition];
+  for(const [key,label] of [["share_observation","관측"],["share_next","다음"],["share_counterexample","반례"]]) {
+    if(facts[key]) parts.push(label+"="+facts[key]);
+  }
+  const draft=parts.join(" | ");
+  return parts.length>1 && draft.length<=500 && !draft.includes("[가림]") ? draft : "";
+}
+
 function edit(mode) {
   if(!data||scope!=="personal"||$("save").disabled) return;
   const adding=mode==="add", revoking=mode==="revoke";
@@ -567,6 +580,7 @@ function edit(mode) {
   $("editor").reset();$("edit-error").textContent="";
   $("add-fields").hidden=!adding; $("share-fields").hidden=adding;
   $("statement-field").hidden=revoking;
+  $("draft-notice").hidden=true;
   $("save").className=revoking?"danger":"primary";
   $("save").textContent=adding?"개인 기록 저장":revoking?"공유 철회":"문구 승인 및 공유";
   $("editor-heading").textContent=adding?"활동 기록":revoking?"공유 철회":"팀에 공유";
@@ -576,7 +590,9 @@ function edit(mode) {
     $("new-kind").value="note";
   } else {
     $("target").textContent=labelOf(formRecord.package)+" · "+formRecord.title;
-    $("statement").value=formRecord.statement||"";
+    const draft=revoking||formRecord.statement ? "" : privateDraft(formRecord.facts);
+    $("draft-notice").hidden=!draft;
+    $("statement").value=formRecord.statement||draft;
     $("share-help").textContent=revoking
       ?"팀 지식에서 이 문구를 내립니다. 개인 기록은 유지됩니다."
       :"팀에 패키지 이름, 승인 시각과 이 문구를 공개합니다. #주제 조건=… | 관측=… | 다음=… 형식으로 쓰면 같은 주제의 승인 문구와 함께 볼 수 있습니다. 비공개 내용은 제외하세요.";
@@ -609,6 +625,7 @@ $("editor").onsubmit=async e=>{
       if(!formRecord) return;
       payload={id:formRecord.id,version:formRecord.version};
       if(mode==="share") {
+        if(e.submitter!==$("save")) return;
         payload.statement=$("statement").value.trim();
         if(!payload.statement) throw Error("승인할 문구를 입력하세요.");
       }

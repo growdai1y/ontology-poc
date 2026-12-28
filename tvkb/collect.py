@@ -260,7 +260,7 @@ class Source:
         return rows, amount, 0, self.commit, False
 
 
-def list_sources(pkg, src, counts):
+def list_sources(pkg, src, counts, previous=None):
     root = Path(src["root"])
     if not root.is_dir() or root.resolve() != root:
         raise ValueError("자료 경로 접근 불가")
@@ -271,7 +271,8 @@ def list_sources(pkg, src, counts):
         h = head(root)
         yield Source(owner, name, prefix + "@history", root, h, src, "@history", h)
     maximum = int(src.get("max_files", 1000))
-    used = 0
+    eligible = used = 0
+    pending = []
 
     def stop(err):
         raise err
@@ -296,17 +297,32 @@ def list_sources(pkg, src, counts):
         paths = walk()
     for path in paths:
         rel = path.relative_to(root).as_posix()
-        if (
-            not allowed(rel, src)
-            or path.is_symlink()
-            or not path.is_file()
-            or path.resolve() != path
-            or used >= maximum
-        ):
+        if not allowed(rel, src) or path.is_symlink() or not path.is_file() or path.resolve() != path:
             if not path.exists() and rel in src["include"]:
                 counts["errors"] += 1
                 counts.setdefault("missing", []).append(prefix + rel)
             counts["skipped"] += 1
             continue
+        eligible += 1
+        if used >= maximum:
+            continue
+        # A newly arrived, alphabetically earlier file must not evict an approved record.
+        # Keep at most one quota of newcomers while confirming existing paths still qualify.
+        if previous and prefix + rel not in previous:
+            if len(pending) < maximum:
+                pending.append((path, rel))
+            continue
         used += 1
         yield Source(owner, name, prefix + rel, path, signature(path), src, rel)
+    for path, rel in pending[: maximum - used]:
+        yield Source(owner, name, prefix + rel, path, signature(path), src, rel)
+    if eligible > maximum:
+        excess = eligible - maximum
+        counts["skipped"] += excess
+        counts["over_limit"] = counts.get("over_limit", 0) + excess
+        counts.setdefault("file_limits", []).append(
+            {"source": src["id"], "limit": maximum, "eligible": eligible, "unread": excess}
+        )
+        counts.setdefault("problems", []).append(
+            f"{src['id']} · 허용 파일 {eligible}개 중 {excess}개 미수집. 파일 한도 {maximum}개를 확인하세요."
+        )

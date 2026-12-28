@@ -1,0 +1,90 @@
+{
+  "synthetic": true,
+  "package": "gst-plugins-tizen",
+  "stem": "routebridge",
+  "symbol": "routebridge_resume",
+  "code": "int routebridge_resume(unsigned current, unsigned incoming)\n{\n    return 1;\n}\n",
+  "topic": "#routebridge",
+  "question": "두 번 전환한 뒤 복귀하면 재생 시간만 흐른다. 장치 문제일까?",
+  "history": [
+    {
+      "kind": "feature",
+      "feature": "FEAT-1",
+      "title": "외부 출력 장치 복귀",
+      "body": "복귀 후 활성 장치로만 신호를 보낸다"
+    },
+    {
+      "kind": "spec",
+      "feature": "FEAT-1",
+      "spec": "REQ-1",
+      "body": "복귀 후 활성 장치로만 신호를 보낸다"
+    },
+    {
+      "kind": "issue",
+      "issue": "OLD-1",
+      "spec": "REQ-1",
+      "body": "해제된 장치로 출력 시도"
+    },
+    {
+      "kind": "log",
+      "issue": "OLD-1",
+      "build": "sim.0",
+      "run": "R0",
+      "body": "해제된 장치로 출력 시도"
+    },
+    {
+      "kind": "change",
+      "issue": "OLD-1",
+      "change": "FIX-1",
+      "symbol": "routebridge_resume",
+      "body": "해제 시 장치 참조를 지운다"
+    },
+    {
+      "kind": "test",
+      "issue": "OLD-1",
+      "change": "FIX-1",
+      "test": "REG-1",
+      "result": "PASS",
+      "body": "해제 시 장치 참조를 지운다 적용 후 기존 재현 절차에서 통과"
+    },
+    {
+      "kind": "decision",
+      "issue": "OLD-1",
+      "change": "FIX-1",
+      "test": "REG-1",
+      "body": "기존 사례 종결",
+      "next": "기존 조치 검증 후 콜백의 연결 세대 검사 여부를 별도로 점검한다",
+      "reason": "해제 시 장치 참조를 지운다 조치는 기존 재현 조건에서만 확인"
+    }
+  ],
+  "incident": {
+    "kind": "log",
+    "issue": "NEW-2",
+    "build": "sim.1",
+    "run": "R1",
+    "symbol": "routebridge_resume",
+    "condition": "동일 장치에서 두 차례 출력 전환",
+    "body": "이전 연결의 완료 콜백이 새 연결 뒤에 도착했다"
+  },
+  "trial": {
+    "kind": "change",
+    "issue": "NEW-2",
+    "change": "TRY-2",
+    "symbol": "routebridge_resume",
+    "body": "콜백의 연결 세대 검사 추가 (시험용)"
+  },
+  "experiment": {
+    "kind": "test",
+    "issue": "NEW-2",
+    "change": "TRY-2",
+    "test": "REG-2",
+    "build": "sim.1",
+    "run": "R2",
+    "condition": "동일 장치에서 두 차례 출력 전환",
+    "variable": "콜백의 연결 세대 검사",
+    "body": "검사 전 이전 장치 선택, 검사 후 새 장치에서 소비 증가",
+    "result": "검사 전 이전 장치 선택, 검사 후 새 장치에서 소비 증가",
+    "next": "장치와 전환 간격을 고정하고 세대 검사만 바꿔 실제 출력 대상과 소비량을 대조한다"
+  },
+  "correction": "서로 다른 프로세스의 세대 값을 한 연결로 잘못 집계"
+}

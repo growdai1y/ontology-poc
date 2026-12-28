@@ -4,6 +4,7 @@
 5초 간격이므로 고정 지연 대신 실제 표시 상태를 최대 20초까지 기다린다.
 """
 
+import json
 import sys
 from contextlib import contextmanager
 from pathlib import Path
@@ -67,6 +68,8 @@ def check(page, home):
     expect(ui("#detail h2")).to_have_text(title)
     expect(ui("#detail .lead")).to_have_text(body)
     detail.get_by_role("button", name="팀에 공유").click()
+    expect(ui("#statement")).to_have_value("")
+    expect(ui("#draft-notice")).to_be_hidden()
     ui("#statement").fill(statement)
     ui("#save").click()
     expect(ui("#detail .info")).to_contain_text(statement)
@@ -89,6 +92,54 @@ def check(page, home):
     expect(ui("#results .empty")).to_be_visible()
     expect(ui("#explore")).not_to_contain_text(statement)
     print("통과 · 개인 활동, 승인 문구만 팀에 공개, 공유 철회")
+
+    ui("#personal").click()
+    expect(ui("#scope-title")).to_have_text("개인 지식")
+    # CI의 구조화된 개인 기록에서만 초안을 만든다. 취소, 편집, 재승인 경계를 검사한다.
+    activity = {
+        "kind": "log",
+        "title": "CI-9801 전환 실험",
+        "body": "개인 원문 /private/input.log",
+        "share_topic": "역재생복귀",
+        "share_condition": "audiotp 역재생 후 1배속 복귀",
+        "share_observation": "첫 버퍼 무음",
+        "approved": True,
+    }
+    feed = home / "inputs/tv/issues.jsonl"
+    pending = feed.with_suffix(".pending")
+    pending.write_text(
+        feed.read_text(encoding="utf-8").rstrip() + "\n" + json.dumps(activity) + "\n", encoding="utf-8"
+    )
+    pending.replace(feed)
+    search("CI-9801")
+    expect(ui("#detail h2")).to_have_text(activity["title"])
+    draft = "#역재생복귀 조건=audiotp 역재생 후 1배속 복귀 | 관측=첫 버퍼 무음"
+    detail.get_by_role("button", name="팀에 공유").click()
+    expect(ui("#draft-notice")).to_be_visible()
+    expect(ui("#statement")).to_have_value(draft)
+    ui("#editor").get_by_role("button", name="취소").click()
+    ui("#team-view").click()
+    expect(ui("#scope-title")).to_have_text("팀 지식")
+    expect(ui("#results .empty")).to_be_visible()
+    ui("#personal").click()
+    expect(ui("#scope-title")).to_have_text("개인 지식")
+    search("CI-9801")
+    expect(ui("#detail h2")).to_have_text(activity["title"])
+    detail.get_by_role("button", name="팀에 공유").click()
+    approved = draft.replace("첫 버퍼 무음", "첫 출력 샘플 무음")
+    ui("#statement").fill(approved)
+    ui("#save").click()
+    expect(ui("#detail .info")).to_contain_text(approved)
+    detail.get_by_role("button", name="공유 수정").click()
+    expect(ui("#draft-notice")).to_be_hidden()
+    expect(ui("#statement")).to_have_value(approved)
+    ui("#editor").get_by_role("button", name="취소").click()
+    ui("#team-view").click()
+    expect(ui("#scope-title")).to_have_text("팀 지식")
+    expect(ui("#detail .lead")).to_have_text(approved)
+    for private in (draft, "CI-9801", "issues.jsonl", "/private/input.log"):
+        expect(ui("#explore")).not_to_contain_text(private)
+    print("통과 · 비공개 초안, 취소 시 미공개, 승인한 수정본만 공유, 수정 시 초안 덮어쓰기 방지")
 
     ui("#personal").click()
     expect(ui("#scope-title")).to_have_text("개인 지식")

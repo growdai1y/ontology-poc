@@ -3,15 +3,41 @@
 import re
 
 SELECTOR = re.compile(r"(?:^|\s)@([\w.-]{1,80})/([\w.-]{1,80})(?=\s|$)")
+CONTEXT = ("session", "request", "stream", "process", "profile", "model", "firmware", "generation")
 
 
-def refine(guide, pair, answer, rows):
-    if not answer or not answer["sources"]:
+def context_conflict(rows, pair=None):
+    """Return the first conflicting field, keeping package releases separate."""
+    shared = dict(zip(("build", "run"), pair)) if pair else {}
+    releases = {}
+    for row in rows:
+        if row["run"] and not row["build"]:
+            return "build"
+        facts = row["facts"]
+        for key in ("build", "run", *CONTEXT):
+            value = row[key] if key in ("build", "run") else facts.get(key)
+            if value and shared.setdefault(key, value) != value:
+                return key
+        package = releases.setdefault(row["package"], {})
+        # Only a pinned annotation attests to the configured source release.
+        pin = facts.get("패키지 버전") if facts.get("anchor") else None
+        if pin and package.setdefault("version", pin) != pin:
+            return "version"
+        for key in ("version", "branch"):
+            value = facts.get(key)
+            if value and package.setdefault(key, value) != value:
+                return key
+    return None
+
+
+def refine(guide, pair, answer, rows, evidence=()):
+    if not answer or not answer["sources"] or answer.get("blocked"):
         return answer
     label = "@" + "/".join(pair)
 
     def hold(reason):
         return {
+            "blocked": True,
             "decision": label + " · 실행별 판단을 보류합니다.",
             "reason": reason,
             "steps": [guide["collect"]],
@@ -34,6 +60,11 @@ def refine(guide, pair, answer, rows):
         if any(row["facts"].get(k) != v for k, v in probe["where"].items()):
             return hold(probe["event"] + " 관측의 버전 또는 적용 조건이 다릅니다.")
         matches.append(row)
+    if len({row["id"] for row in matches}) != len(matches):
+        return hold("서로 다른 계측 지점에 같은 관측을 사용할 수 없습니다.")
+    conflict = context_conflict([*evidence, *matches], pair)
+    if conflict:
+        return hold(conflict + " 값이 다르거나 실행을 식별할 수 없습니다.")
     for k in guide["join"]:
         values = {r["facts"].get(k) for r in matches}
         if not all(values) or len(values) != 1:

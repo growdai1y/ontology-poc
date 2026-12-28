@@ -9,12 +9,14 @@ from .db import topics
 def summarize(items, topic):
     fields = defaultdict(list)
     seen = set()
+    ambiguous = []
     for r in items:
-        values = {
-            k: v.strip()
-            for k, v in re.findall(r"(?:^|\s|\|)(조건|관측|다음|반례)\s*=\s*([^|\n]+)", r["statement"])
-            if v.strip()
-        }
+        text = r["statement"]
+        pairs = re.findall(r"(?:^|\s|\|)(조건|관측|다음|반례)\s*=\s*([^|\n]*)", text)
+        values = {k: v.strip() for k, v in pairs if v.strip()}
+        labels = re.findall(r"(?:^|\s|\|)(조건|관측|다음|반례)\s*[=:：]", text)
+        if len(values) != len(labels) or len(topics(text)) != 1:
+            ambiguous.append(r["id"])
         key = values.get("조건")
         if key:
             seen.add(key)
@@ -29,12 +31,27 @@ def summarize(items, topic):
         "sources": ids[:6],
     }
     blocked = fields["반례"]
-    if blocked or len(seen) > 1 or len({v for v, _ in fields["다음"]}) > 1:
+    if ambiguous:
+        answer.update(
+            decision=topic + " · 승인 문구의 범위가 모호해 적용을 보류합니다.",
+            reason="주제나 필드가 중복됐거나, 내용이나 구분자가 올바르지 않습니다.",
+            cautions=["한 문구당 주제와 적용 조건을 하나씩 남기고 다시 승인하세요."],
+            sources=ambiguous[:6],
+        )
+    elif blocked or len(seen) > 1 or len({v for v, _ in fields["다음"]}) > 1:
+        # Keep the conflicting evidence reachable even when it is beyond the preview.
+        conflicts = []
+        for field in ("조건", "다음"):
+            examples = {}
+            for value, origin in fields[field]:
+                examples.setdefault(value, origin)
+            if len(examples) > 1:
+                conflicts.extend(list(examples.values())[:2])
         answer.update(
             decision=topic + " · 적용을 보류하고 조건과 반례를 먼저 대조하세요.",
             reason="승인 문구에 반례 또는 서로 다른 조건·후속 제안이 있습니다.",
             cautions=[v for v, _ in blocked[:6]] or ["조건별로 분리해 다음 실험을 다시 선택하세요."],
-            sources=list(dict.fromkeys([i for v, i in blocked[:6]] + ids[:6])),
+            sources=list(dict.fromkeys(conflicts + [i for v, i in blocked[:6]] + ids[:6]))[:10],
         )
     elif len(fields["조건"]) == len(items) and fields["관측"] and fields["다음"]:
         action, source = fields["다음"][0]

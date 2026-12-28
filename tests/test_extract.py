@@ -7,6 +7,39 @@ from tvkb.extract import MAX_BODY, MAX_RECORDS, extract
 
 
 class Extraction(unittest.TestCase):
+    def test_drafts_are_explicit_local_json_fields_only(self):
+        fields = {
+            "share_topic": "역재생복귀",
+            "share_condition": "audiotp 역재생 후 1배속 복귀",
+            "share_observation": "출력 파형이 무음",
+            "share_next": "첫 render와 대조",
+            "share_counterexample": "입력부터 무음",
+        }
+        original = {"kind": "test", "body": "비공개 내용", "approved": True}
+
+        def draft(row):
+            (card,) = extract("ci.jsonl", json.dumps(original | row), "tv")
+            self.assertNotIn("statement", card)
+            self.assertNotIn("approved", card)
+            return {k: v for k, v in card["facts"].items() if k.startswith("share_")}
+
+        self.assertEqual(fields, draft(fields))
+        self.assertEqual({}, draft({"facts": fields}))
+        self.assertEqual({}, draft({"body": " ".join(f"{k}={v}" for k, v in fields.items())}))
+        self.assertEqual({}, draft({"share_topic": "복귀", "share_condition": "LAB"}))
+        self.assertEqual({}, draft({"share_topic": "복귀", "share_next": "재시험"}))
+        for key, value in [
+            ("share_topic", "#비공개"),
+            ("share_condition", "사내/자료"),
+            ("share_observation", "abc@example.com"),
+            ("share_next", "리뷰 | 반례=조작"),
+            ("share_counterexample", "X" * 141),
+            ("share_counterexample", "주석\n다음 단계"),
+            ("share_counterexample", False),
+        ]:
+            with self.subTest(key=key, value=value):
+                self.assertEqual({}, draft(fields | {key: value}))
+
     def test_scoped_registration(self):
         src = """/* gst_element_register(p, "skip", r, t); */
 // GST_PLUGIN_DEFINE(1, 2, fake)
